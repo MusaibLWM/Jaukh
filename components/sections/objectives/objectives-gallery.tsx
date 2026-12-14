@@ -3,13 +3,13 @@
 // Image counter-motion adapted from David Faure / Codrops' horizontal gallery.
 // See THIRD_PARTY_NOTICES.txt in this directory.
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { objectives } from "./objectives-data";
 import styles from "./objectives.module.css";
 
-export function ObjectivesSection({ onReserve }: { onReserve: () => void }) {
+export function ObjectivesSection() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -234,7 +234,7 @@ export function ObjectivesSection({ onReserve }: { onReserve: () => void }) {
      
         </div>
       </section>
-      <section
+      {/* <section
         id="reserve"
         className={styles.cta}
         aria-labelledby="objectives-cta-title"
@@ -248,17 +248,7 @@ export function ObjectivesSection({ onReserve }: { onReserve: () => void }) {
         <p className={styles.ctaDescription}>
           Make a little room for a memorable meal.
         </p>
-        <button
-          type="button"
-          className={styles.reserveButton}
-          onClick={onReserve}
-        >
-          RESERVE A TABLE <ArrowUpRight size={15} />
-        </button>
-        <p className={styles.ctaDetail}>
-          
-        </p>
-      </section>
+      </section> */}
     </>
   );
 }

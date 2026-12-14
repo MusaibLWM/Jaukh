@@ -1,3 +1,4 @@
+const assert = require("node:assert/strict");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const fs = require("node:fs");
 fs.mkdirSync("output/previews", { recursive: true });
@@ -23,15 +24,10 @@ async function main() {
       hero: document.querySelector("h1").textContent,
     })),
   );
-  await page
-    .getByRole("button", { name: "RESERVE A TABLE", exact: true })
-    .click();
-  await page.getByLabel("Your name").fill("Preview Guest");
-  await page.getByLabel("Email address").fill("guest@example.com");
-  await page.getByLabel("Date", { exact: true }).fill("2026-12-10");
-  await page.getByRole("button", { name: "Save my visit" }).click();
-  console.log("reservation", await page.getByRole("status").textContent());
-  await page.getByRole("button", { name: "Close dialog" }).click();
+  assert.equal(
+    await page.getByRole("button", { name: /reserve a table|reservations/i }).count(),
+    0,
+  );
   for (const id of ["ingredients", "experience", "vision", "menu"]) {
     await page.locator("#" + id).scrollIntoViewIfNeeded();
     await page.waitForTimeout(1200);

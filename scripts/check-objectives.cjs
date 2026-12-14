@@ -30,16 +30,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await section.getAttribute("data-mode"),
         pinned ? "pinned" : "native",
       );
-      assert(
-        await page.evaluate(() => {
-          const section = document.querySelector("#objectives");
-          return Boolean(
-            section.compareDocumentPosition(
-              document.querySelector("#reserve"),
-            ) & Node.DOCUMENT_POSITION_FOLLOWING,
-          );
-        }),
-      );
+      assert.equal(await page.locator("#reserve").count(), 0);
       if (pinned) {
         // Verify the transition itself, not just a jump to Objectives.
         const transition = await page.evaluate(() => {
@@ -198,16 +189,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         await page.screenshot({
           path: `output/previews/objectives-${scenario}.png`,
         });
-      await page
-        .getByRole("button", { name: "Reserve your table", exact: true })
-        .click();
-      assert(
-        await page.getByRole("dialog", { name: "Plan your visit" }).isVisible(),
-      );
-      await page.getByRole("button", { name: "Close dialog" }).click();
       assert.equal(errors.length, 0, errors.join("\n"));
       console.log(
-        `${scenario}: seven objectives, navigation, images, layout and CTA passed`,
+        `${scenario}: objectives, navigation, images, layout and hidden reservation panel passed`,
       );
       await context.close();
     }

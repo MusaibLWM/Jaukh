@@ -8,7 +8,6 @@ import Lenis from "lenis";
 import { FloatingFoodHero } from "@/components/ui/hero-section-7";
 import { CircularGallery } from "@/components/ui/circular-gallery-2";
 import { ObjectivesSection } from "@/components/sections/objectives/objectives-gallery";
-import { useReservation } from "@/components/reservations/reservation-provider";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -138,7 +137,6 @@ function Brand() {
 }
 
 export default function Home() {
-  const { openReservation } = useReservation();
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -606,9 +604,6 @@ export default function Home() {
   const close = () => {
     setSelected(null);
   };
-  const reserve = () => {
-    openReservation();
-  };
 
   return (
     <div ref={root} className="site-shell">
@@ -669,9 +664,9 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <button className="button button-small" onClick={reserve}>
+        {/* <button className="button button-small" onClick={reserve}>
           RESERVE A TABLE <ArrowUpRight size={15} />
-        </button>
+        </button> */}
         <button
           className="mobile-toggle"
           aria-label={mobile ? "Close navigation" : "Open navigation"}
@@ -755,12 +750,6 @@ export default function Home() {
               alt: "Red shrimp with citrus and fresh salad vegetables",
               className: "hero-dish hero-dish-extra-right",
               entrance: "right",
-            },
-            {
-              src: "/assests/Vibrant%20Mediterranean%20Salad%20Boat%20Bowl%281%29.png",
-              alt: "Fresh Mediterranean salad with colorful vegetables",
-              className: "hero-dish hero-dish-extra-top",
-              entrance: "top",
             },
           ]}
         >
@@ -907,9 +896,9 @@ export default function Home() {
                 service, so that every guest leaves happy and every visit builds
                 a lasting relationship
               </p>
-              <button onClick={reserve} className="showcase-link">
+              {/* <button onClick={reserve} className="showcase-link">
                 VISIT US <ArrowRight size={19} />
-              </button>
+              </button> */}
             </div>
           </article>
         </section>
@@ -1141,7 +1130,7 @@ export default function Home() {
             dishes.
           </p>
         </section>
-        <ObjectivesSection onReserve={reserve} />
+        <ObjectivesSection />
         {/* <section className="reservation-section">
           <span className="reservation-flower">✳</span>
           <div className="eyebrow reveal">THERE’S A PLACE FOR YOU HERE</div>
@@ -1176,9 +1165,9 @@ export default function Home() {
             <span>STAY A LITTLE</span>
             <a href="#experience">The experience</a>
             <a href="#objectives">Our objectives</a>
-            <button onClick={reserve}>
+            {/* <button onClick={reserve}>
               Reservations
-            </button>
+            </button> */}
           </div>
           <div className="footer-note">
             <UtensilsCrossed size={25} />
@@ -1234,7 +1223,7 @@ export default function Home() {
               Illustrative menu. Selection and availability will be confirmed by
               the restaurant.
             </p>
-            <button
+            {/* <button
               className="button"
               onClick={() => {
                 setSelected(null);
@@ -1242,7 +1231,7 @@ export default function Home() {
               }}
             >
               Plan a visit <ArrowUpRight size={16} />
-            </button>
+            </button> */}
           </>
         )}
       </dialog>

@@ -171,13 +171,6 @@ body {
   top: 42%;
   transform: rotate(-14deg);
 }
-.hero-dish-extra-top {
-  width: 140px;
-  height: 140px;
-  left: calc(25% - 70px);
-  top: 28px;
-  transform: rotate(8deg);
-}
 .editorial-hero .floating-hero-content h1 {
   max-width: 660px;
   font-size: clamp(48px, 6.3vw, 96px);
@@ -235,10 +228,6 @@ body {
   height: 250px;
   right: 7%;
   bottom: 4%;
-}
-.editorial-hero .hero-dish-extra-top {
-  left: 25%;
-  top: 8%;
 }
 .editorial-hero .hero-leaf {
   left: 41%;
@@ -724,12 +713,6 @@ body {
     right: 10px;
     top: 16px;
   }
-  .editorial-hero .hero-dish-extra-top {
-    width: 72px;
-    height: 72px;
-    left: calc(25% - 36px);
-    top: 18px;
-  }
   .editorial-hero .hero-dish-extra-left {
     width: 78px;
     height: 78px;
@@ -788,12 +771,6 @@ body {
     right: 28%;
     top: auto;
     bottom: 65px;
-  }
-  .hero-dish-extra-top {
-    width: 56px;
-    height: 56px;
-    left: calc(50% - 28px);
-    top: 115px;
   }
   .editorial-hero .floating-hero-content .hero-description {
     font-size: 17px;
