@@ -3,7 +3,7 @@ import { MenuExplorer } from "./components/menu-explorer";
 
 export const metadata = createPageMetadata(
   "Menu",
-  "Follow your appetite. Explore JOUKH’s curries, biryanis, grills and fresh bowls in an interactive menu.",
+  "Explore JOUKH’s curries, biryani, grills and small plates with dish photos and spice ratings.",
   "/menu",
 );
 

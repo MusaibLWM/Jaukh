@@ -1,6 +1,7 @@
 export type MenuCategory =
   "all" | "curries" | "rice" | "grills" | "salads" | "small-plates";
 export type MenuPreference = "all" | "vegetarian" | "chicken" | "seafood";
+export type SpiceLevel = 0 | 1 | 2 | 3;
 
 export interface MenuDish {
   id: string;
@@ -10,18 +11,20 @@ export interface MenuDish {
   image: string;
   description: string;
   note: string;
-  colour: string;
+  price: number;
+  calories: number;
+  spiceLevel: SpiceLevel;
 }
 
 const asset = (name: string) => `/assests/${encodeURIComponent(name)}.png`;
 
 export const categories: { id: MenuCategory; label: string }[] = [
   { id: "all", label: "All dishes" },
+  { id: "small-plates", label: "Small plates" },
   { id: "curries", label: "Curries" },
   { id: "rice", label: "Rice" },
   { id: "grills", label: "Grills" },
   { id: "salads", label: "Salads" },
-  { id: "small-plates", label: "Small plates" },
 ];
 export const preferences: { id: MenuPreference; label: string }[] = [
   { id: "all", label: "All" },
@@ -30,7 +33,22 @@ export const preferences: { id: MenuPreference; label: string }[] = [
   { id: "seafood", label: "Seafood" },
 ];
 
-// Dish previews use the supplied food imagery; no prices or availability are inferred.
+export const spiceLabels = {
+  0: "Mild",
+  1: "Gently spiced",
+  2: "Spicy",
+  3: "Very spicy",
+} satisfies Record<SpiceLevel, string>;
+
+export const formatPrice = new Intl.NumberFormat("en-SA", {
+  style: "currency",
+  currency: "SAR",
+  currencyDisplay: "code",
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+});
+
+// Prices, calories and spice levels are sample values for the menu preview.
 export const menuDishes: MenuDish[] = [
   {
     id: "glazed-crispy-chicken",
@@ -41,7 +59,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "Crispy glazed chicken with peppers and vegetables, served in a generous bowl.",
     note: "Crispy chicken · Sweet glaze",
-    colour: "#f3e9d9",
+    price: 38,
+    calories: 510,
+    spiceLevel: 1,
   },
   {
     id: "kebabs",
@@ -52,7 +72,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "Grilled kebabs served over a colourful cabbage salad, finished with bright citrus.",
     note: "From the grill · Citrus finish",
-    colour: "#e8ede3",
+    price: 62,
+    calories: 620,
+    spiceLevel: 1,
   },
   {
     id: "cauliflower-curry",
@@ -63,7 +85,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "Golden cauliflower in a richly coloured curry. A warming bowl for your next gathering around the table.",
     note: "Golden cauliflower · Rich curry",
-    colour: "#f1ead0",
+    price: 42,
+    calories: 370,
+    spiceLevel: 1,
   },
   {
     id: "chilli-bowl",
@@ -74,7 +98,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "A glossy red stir-fry with peppers, herbs and spring onions. Bold colour, big appetite.",
     note: "Bold flavours · Spring onions",
-    colour: "#f3e4de",
+    price: 42,
+    calories: 470,
+    spiceLevel: 2,
   },
   {
     id: "chicken-curry",
@@ -85,7 +111,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "A bowl of chicken curry finished with a generous garnish. Pair it with rice and share a little comfort.",
     note: "Chicken curry · Fresh garnish",
-    colour: "#ebe4ed",
+    price: 52,
+    calories: 560,
+    spiceLevel: 2,
   },
   {
     id: "shrimp-citrus-salad",
@@ -96,7 +124,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "Vibrant red shrimp with citrus and crisp salad vegetables in a black bowl.",
     note: "Shrimp · Citrus · Fresh greens",
-    colour: "#e1eae7",
+    price: 49,
+    calories: 350,
+    spiceLevel: 1,
   },
   {
     id: "mediterranean-salad",
@@ -107,7 +137,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "A colourful Mediterranean-inspired salad bowl. A fresh-looking addition to the table.",
     note: "Bright colours · A fresh beginning",
-    colour: "#e8eddb",
+    price: 36,
+    calories: 320,
+    spiceLevel: 0,
   },
   {
     id: "glazed-shrimp-biryani",
@@ -118,7 +150,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "A colorful shrimp biryani with fragrant rice, vegetables and a glossy glaze.",
     note: "Shrimp · Fragrant rice",
-    colour: "#f3e8d5",
+    price: 58,
+    calories: 690,
+    spiceLevel: 2,
   },
   {
     id: "chicken-salad",
@@ -129,7 +163,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "Grilled chicken paired with a colourful cabbage salad. A little freshness alongside the warmth of the grill.",
     note: "Grilled chicken · Cabbage salad",
-    colour: "#e4ebe2",
+    price: 44,
+    calories: 420,
+    spiceLevel: 0,
   },
   {
     id: "spicy-stir-fry",
@@ -140,7 +176,9 @@ export const menuDishes: MenuDish[] = [
     description:
       "A glossy chilli stir-fry with a vibrant finish. A bold little discovery for the table.",
     note: "Chilli-led · Made for sharing",
-    colour: "#efe0da",
+    price: 45,
+    calories: 480,
+    spiceLevel: 3,
   },
   {
     id: "spiced-kebabs",
@@ -151,6 +189,8 @@ export const menuDishes: MenuDish[] = [
     description:
       "Grilled kebabs served with a colourful slaw for a bright, satisfying plate.",
     note: "Grilled kebabs · Colorful slaw",
-    colour: "#e9e1d6",
+    price: 58,
+    calories: 560,
+    spiceLevel: 2,
   },
 ];

@@ -38,7 +38,6 @@ export function MenuFilters({
           </button>
         ))}
       </div>
-      <span className={styles.filterDivider} aria-hidden="true" />
       <div
         className={styles.preferenceFilters}
         role="group"
