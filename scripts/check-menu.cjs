@@ -19,6 +19,8 @@ async function checkMenu(browser, mobile) {
     const preferences = page.getByRole("group", { name: "Dish preference" });
     const categoryDropdown = page.getByRole("combobox", { name: "Category", exact: true });
     const preferenceDropdown = page.getByRole("combobox", { name: "Preference", exact: true });
+    const categoryJump = page.getByRole("button", { name: "Jump to a category", exact: true });
+    const shortcuts = page.getByRole("navigation", { name: "Menu shortcuts", exact: true });
     const chooseCategory = (name) => mobile
       ? categoryDropdown.selectOption({ label: name })
       : categories.getByRole("button", { name, exact: true }).click();
@@ -26,6 +28,7 @@ async function checkMenu(browser, mobile) {
       ? preferenceDropdown.selectOption({ label: name })
       : preferences.getByRole("button", { name, exact: true }).click();
     assert.equal(await categoryDropdown.isVisible(), mobile);
+    assert.equal(await categoryJump.isVisible(), mobile);
     assert.equal(await categories.isVisible(), !mobile);
     const dialog = page.getByRole("dialog");
     assert.equal(await cards.count(), 11);
@@ -106,6 +109,26 @@ async function checkMenu(browser, mobile) {
     );
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (mobile) {
+      await categoryJump.click();
+      assert.equal(await shortcuts.getByRole("listitem").count(), 11);
+      await shortcuts.getByRole("button", { name: "Salads", exact: true }).click();
+      await page.waitForFunction(() => document.activeElement?.id === "section-salads");
+      assert.equal(await preferenceDropdown.inputValue(), "seafood");
+      await categoryJump.click();
+      await shortcuts.getByRole("button", { name: "Curries", exact: true }).click();
+      await page.waitForFunction(() => {
+        const heading = document.activeElement;
+        return heading?.id === "section-curries" && Math.abs(heading.getBoundingClientRect().top - 90) < 2;
+      });
+      assert.equal(await preferenceDropdown.inputValue(), "all");
+      assert.equal(await cards.count(), 11);
+      await categoryJump.click();
+      await shortcuts.getByRole("button", { name: "Spiced kebabs over colorful slaw", exact: true }).click();
+      await page.waitForFunction(() => document.activeElement?.id === "dish-spiced-kebabs");
+      assert.equal(await shortcuts.isVisible(), false);
+      await categoryJump.click();
+      await shortcuts.getByRole("button", { name: "All dishes", exact: true }).click();
+      await page.waitForFunction(() => document.activeElement?.id === "menu-dishes");
       await page.getByRole("button", { name: "Light mode", exact: true }).tap();
       assert.equal(await menu.evaluate((element) => getComputedStyle(element).colorScheme), "light");
       await page.getByRole("button", { name: "Open navigation" }).tap();

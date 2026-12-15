@@ -11,7 +11,7 @@ async function main() {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://localhost:3000", { waitUntil: "networkidle" });
   await page.waitForTimeout(3200);
-  await page.screenshot({ path: "output/previews/desktop-preview.png" });
+  await page.screenshot({ path: "output/previews/desktop-preview.webp" });
   console.log(
     "desktop",
     await page.evaluate(() => ({
@@ -46,11 +46,11 @@ async function main() {
     window.scrollTo(0, el.parentElement.offsetTop + 1000);
   });
   await page.waitForTimeout(1700);
-  await page.screenshot({ path: "output/previews/ingredients-preview.png" });
+  await page.screenshot({ path: "output/previews/ingredients-preview.webp" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("http://localhost:3000", { waitUntil: "networkidle" });
   await page.waitForTimeout(3000);
-  await page.screenshot({ path: "output/previews/mobile-preview.png" });
+  await page.screenshot({ path: "output/previews/mobile-preview.webp" });
   console.log(
     "mobile overflow",
     await page.evaluate(

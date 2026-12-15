@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/hero.webp",
         alt: "JOUKH Indian Restaurant",
       },
     ],
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "JOUKH — A Taste Beyond Ordinary",
     description:
       "Rooted in tradition. Made for today. Discover the warmth of Indian hospitality and the soul of authentic flavour at JOUKH.",
-    images: ["/images/hero.jpg"],
+    images: ["/images/hero.webp"],
   },
   robots: {
     index: true,
@@ -70,12 +70,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.webp", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.webp", sizes: "32x32", type: "image/png" },
       { url: "/favicon.ico", type: "image/x-icon" },
     ],
     shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.webp", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };

@@ -38,7 +38,7 @@ async function inspect(page, label) {
   assert(initial.logoCentered && initial.titleStacked && initial.nameWeight >= 800);
   assert(initial.dishesVisible && initial.logoLoaded && initial.noOverflow);
   assert(initial.dishesSizedAndBorderless, 'All dishes must load at a bounded size without borders or cropping');
-  await page.screenshot({ path: `output/previews/hero-${label}.png` });
+  await page.screenshot({ path: `output/previews/hero-${label}.webp` });
   await page.locator(".film-section").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1800);
   const scrolled = await page.evaluate(() => ({

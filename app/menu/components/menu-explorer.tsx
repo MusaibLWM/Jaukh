@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ArrowDown, ArrowUp, ChevronRight, Menu, X } from "lucide-react";
 import { categories, formatPrice, menuDishes, type MenuCategory, type MenuDish, type MenuPreference } from "../menu-data";
 import { MenuFilters } from "./menu-filters";
+import { MenuJump } from "./menu-jump";
 import { DishDetails } from "./dish-details";
 import { ChilliIcon, SpiceIndicator } from "./spice-indicator";
 import styles from "../menu.module.css";
@@ -22,6 +23,49 @@ export function MenuExplorer() {
   const [preference, setPreference] = useState<MenuPreference>("all");
   const [selectedDish, setSelectedDish] = useState<MenuDish | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [jumpRequest, setJumpRequest] = useState<{ id: string } | null>(null);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+
+    // Next.js only configures corners. Lift its badge above the fixed mobile controls.
+    const style = document.createElement("style");
+    style.textContent = `
+      @media (max-width: 767px) {
+        #devtools-indicator[data-nextjs-toast] {
+          top: auto !important;
+          right: auto !important;
+          bottom: calc(var(--menu-jump-height) + 8px) !important;
+          left: var(--mobile-gutter) !important;
+        }
+      }
+    `;
+
+    function attachBadgeStyle() {
+      const portal = document.querySelector("nextjs-portal")?.shadowRoot;
+      if (portal && style.parentNode !== portal) portal.append(style);
+    }
+
+    const observer = new MutationObserver(attachBadgeStyle);
+    observer.observe(document.body, { childList: true });
+    attachBadgeStyle();
+
+    return () => {
+      observer.disconnect();
+      style.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!jumpRequest) return;
+
+    const destination = document.getElementById(jumpRequest.id);
+    if (!destination) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [jumpRequest]);
 
   const dishes = menuDishes.filter(
     (dish) =>
@@ -37,12 +81,32 @@ export function MenuExplorer() {
     setPreference("all");
   }
 
+  function jumpToMenuItem(target: MenuCategory, dish?: MenuDish) {
+    if (target === "all") {
+      resetFilters();
+      setJumpRequest({ id: "menu-dishes" });
+      return;
+    }
+
+    if (category !== target) setCategory("all");
+    const matchesPreference = dish
+      ? dish.preference === preference
+      : menuDishes.some((item) => item.category === target && item.preference === preference);
+
+    if (preference !== "all" && !matchesPreference) setPreference("all");
+    setJumpRequest({ id: dish ? `dish-${dish.id}` : `section-${target}` });
+  }
+
   return (
-    <div className={styles.menuPage} id="menu-top">
+    <div
+      className={styles.menuPage}
+      id="menu-top"
+      data-dev-preview={process.env.NODE_ENV === "development" || undefined}
+    >
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <Link className={styles.brand} href="/" aria-label="Joukh home">
-            <Image src="/assests/joukh%20white%20logo.png" alt="" width={38} height={38} />
+            <Image src="/assests/joukh%20white%20logo.webp" alt="" width={38} height={38} />
             <span>JOUKH<small>INDIAN RESTAURANT</small></span>
           </Link>
           <nav
@@ -77,6 +141,8 @@ export function MenuExplorer() {
         </div>
       </header>
 
+      <MenuJump onJump={jumpToMenuItem} />
+
       <main>
         <section className={styles.hero} aria-labelledby="menu-title">
           <div className={`${styles.shell} ${styles.heroInner}`}>
@@ -90,7 +156,7 @@ export function MenuExplorer() {
             </div>
             <div className={styles.heroArt}>
               <Image
-                src="/assests/Glazed%20Shrimp%20Biryani%20Bowl.png"
+                src="/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp"
                 alt="Glazed shrimp biryani with fragrant rice"
                 fill
                 sizes="(max-width: 600px) 65vw, (max-width: 850px) 36vw, 400px"
@@ -100,7 +166,7 @@ export function MenuExplorer() {
           </div>
         </section>
 
-        <div className={`${styles.shell} ${styles.menuContent}`} id="menu-dishes">
+        <div className={`${styles.shell} ${styles.menuContent}`} id="menu-dishes" tabIndex={-1}>
           <MenuFilters
             category={category}
             preference={preference}
@@ -117,7 +183,7 @@ export function MenuExplorer() {
 
           {sections.map((section) => (
             <section key={section.id} className={styles.menuSection} aria-labelledby={`section-${section.id}`}>
-              <h2 id={`section-${section.id}`}>{section.label}</h2>
+              <h2 id={`section-${section.id}`} tabIndex={-1}>{section.label}</h2>
               <ul className={styles.dishList}>
                 {section.dishes.map((dish) => (
                   <li
@@ -132,7 +198,7 @@ export function MenuExplorer() {
                     <div className={styles.dishCopy}>
                       <div className={styles.dishTitleLine}>
                         <h3>
-                          <button type="button" aria-haspopup="dialog" onClick={() => setSelectedDish(dish)}>
+                          <button id={`dish-${dish.id}`} type="button" aria-haspopup="dialog" onClick={() => setSelectedDish(dish)}>
                             {dish.name}
                           </button>
                         </h3>

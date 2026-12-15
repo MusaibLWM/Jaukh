@@ -97,7 +97,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
         "Story words must reveal as the page scrolls",
       );
       await page.screenshot({
-        path: `output/previews/story-combined-${viewport.width}.png`,
+        path: `output/previews/story-combined-${viewport.width}.webp`,
       });
       assert.deepEqual(errors, []);
       await page.close();

@@ -40,7 +40,7 @@ export function ContactExperience() {
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Joukh home">
           <img
-            src="/assests/joukh%20white%20logo.png"
+            src="/assests/joukh%20white%20logo.webp"
             alt=""
             width={48}
             height={48}
@@ -244,7 +244,7 @@ export function ContactExperience() {
           <div className={styles.footerBrandBlock}>
             <Link className={styles.footerBrand} href="/" aria-label="Joukh home">
               <img
-                src="/assests/joukh%20white%20logo.png"
+                src="/assests/joukh%20white%20logo.webp"
                 alt=""
                 width={48}
                 height={48}

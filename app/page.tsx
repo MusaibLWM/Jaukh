@@ -24,33 +24,33 @@ import {
 
 const storyGalleryItems = [
   {
-    image: "/assests/Glazed%20Crispy%20Chicken%20Bowl.png",
+    image: "/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
     text: "Glazed crispy chicken bowl",
   },
   {
     image:
-      "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.png",
+      "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
     text: "Slow-cooked chicken curry",
   },
   {
-    image: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.png",
+    image: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
     text: "Indo-Chinese stir-fry",
   },
   {
     image:
-      "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.png",
+      "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
     text: "Golden cauliflower curry",
   },
   {
-    image: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.png",
+    image: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
     text: "Grilled chicken and fresh cabbage",
   },
   {
-    image: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.png",
+    image: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
     text: "Grilled kebabs with citrus salad",
   },
   {
-    image: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.png",
+    image: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
     text: "Spicy chili stir-fry with peppers and spring onions",
   },
 ];
@@ -84,37 +84,37 @@ const categories = [
 
 const plateImages = [
   // {
-  //   src: "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.png",
+  //   src: "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
   //   name: "Garnished Chicken Curry",
   //   alt: "Garnished chicken curry served in a black bowl",
   // },
   {
-    src: "/assests/Garnished Chicken Curry in Black Bowl(1).png",
+    src: "/assests/Garnished Chicken Curry in Black Bowl(1).webp",
     name: "Chicken Curry with Ginger",
     alt: "Chicken curry topped with fresh ginger",
   },
   {
-    src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.png",
+    src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
     name: "Indo-Chinese Stir-Fry",
     alt: "Glossy red Indo-Chinese stir-fry with peppers",
   },
   {
-    src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.png",
+    src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
     name: "Golden Cauliflower Curry",
     alt: "Golden cauliflower curry in a black bowl",
   },
   {
-    src: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.png",
+    src: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
     name: "Grilled Chicken Salad",
     alt: "Grilled chicken and fresh cabbage salad",
   },
   {
-    src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.png",
+    src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
     name: "Grilled Kebabs",
     alt: "Grilled kebabs with citrus and cabbage salad",
   },
   {
-    src: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.png",
+    src: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
     name: "Spicy Chili Stir-Fry",
     alt: "Spicy chili stir-fry with peppers and spring onions in a black bowl",
   },
@@ -125,7 +125,7 @@ function Brand() {
     <a href="#home" className="brand" aria-label="Joukh home">
       <img
         className="brand-emblem"
-        src="/assests/joukh%20white%20logo.png"
+        src="/assests/joukh%20white%20logo.webp"
         alt=""
         width={48}
         height={48}
@@ -354,7 +354,7 @@ export default function Home() {
           "hero-ready+=.12",
         );
       const mobileFilm = window.matchMedia("(max-width: 767px)");
-      const filmStartWidth = () => (mobileFilm.matches ? "100%" : "68%");
+      const filmStartWidth = () => (mobileFilm.matches ? "80%" : "68%");
       gsap
         .timeline({
           scrollTrigger: {
@@ -610,7 +610,7 @@ export default function Home() {
       <div className="site-gradient-background" aria-hidden="true" />
       <img
         className="travelling-logo"
-        src="/assests/joukh%20white%20logo.png"
+        src="/assests/joukh%20white%20logo.webp"
         alt=""
         aria-hidden="true"
         width={176}
@@ -620,7 +620,7 @@ export default function Home() {
         <div className="loader-brand">
           <div className="loader-emblem">
             <img
-              src="/assests/joukh%20white%20logo.png"
+              src="/assests/joukh%20white%20logo.webp"
               alt=""
               width={84}
               height={84}
@@ -690,25 +690,25 @@ export default function Home() {
               <span className="hero-restaurant">INDIAN RESTAURANT</span>
             </>
           }
-          logoSrc="/assests/joukh%20white%20logo.png"
+          logoSrc="/assests/joukh%20white%20logo.webp"
           description={
             "Good food, warm hospitality, and a place worth coming back to.\nServing our guests since November 2023."
           }
           images={[
             {
-              src: "/assests/Glazed%20Crispy%20Chicken%20Bowl.png",
+              src: "/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
               alt: "Glazed crispy chicken with peppers and vegetables",
               className: "hero-dish hero-dish-curry",
               entrance: "left",
             },
             {
-              src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.png",
+              src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
               alt: "Grilled kebabs with citrus and cabbage salad",
               className: "hero-dish hero-dish-tandoor",
               entrance: "right",
             },
             {
-              src: "/assests/Glazed%20Shrimp%20Biryani%20Bowl.png",
+              src: "/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp",
               alt: "Glazed shrimp biryani in a black bowl",
               className: "hero-dish hero-dish-biryani",
               entrance: "bottom",
@@ -732,25 +732,25 @@ export default function Home() {
               entrance: "right",
             },
             {
-              src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.png",
+              src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
               alt: "Red Indo-Chinese stir-fry with peppers and spring onions",
               className: "hero-dish hero-dish-stir-fry",
               entrance: "left",
             },
             {
-              src: "/images/hero-leaf.png",
+              src: "/images/hero-leaf.webp",
               alt: "Fresh basil",
               className: "hero-garnish hero-leaf-small",
               entrance: "bottom",
             },
             {
-              src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.png",
+              src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
               alt: "Golden cauliflower curry in a black bowl",
               className: "hero-dish hero-dish-extra-left",
               entrance: "left",
             },
             {
-              src: "/assests/Vibrant%20Red%20Shrimp%20Citrus%20Salad%20Bowl.png",
+              src: "/assests/Vibrant%20Red%20Shrimp%20Citrus%20Salad%20Bowl.webp",
               alt: "Red shrimp with citrus and fresh salad vegetables",
               className: "hero-dish hero-dish-extra-right",
               entrance: "right",
@@ -780,7 +780,7 @@ export default function Home() {
               preload="metadata"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
-              poster="/images/hero.jpg"
+              poster="/images/hero.webp"
               onLoadedData={() => {
                 if (
                   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -873,7 +873,7 @@ export default function Home() {
             </div>
             <div className="showcase-photo">
               <img
-                src="/assests/indian_flavours.jpg"
+                src="/assests/indian_flavours.webp"
                 alt="Creamy Indian curry finished with herbs and a swirl of cream"
                 loading="lazy"
               />
@@ -882,7 +882,7 @@ export default function Home() {
           <article className="showcase-row showcase-row-reverse reveal">
             <div className="showcase-photo">
               <img
-                src="/images/objectives/community.jpg"
+                src="/images/objectives/community.webp"
                 alt="An inviting restaurant dining room for shared meals and celebrations"
                 loading="lazy"
               />
@@ -1053,7 +1053,7 @@ export default function Home() {
         {/* <section className="vision section-wrap" id="vision">
           <div className="vision-image reveal">
             <img
-              src="/images/interior.jpg"
+              src="/images/interior.webp"
               alt="Warm restaurant dining space with inviting tables and soft lighting"
               loading="lazy"
             />
@@ -1107,7 +1107,7 @@ export default function Home() {
               >
                 <div className="menu-image">
                   <img
-                    src={`/images/${item.image}.jpg`}
+                    src={`/images/${item.image}.webp`}
                     alt={item.name}
                     loading="lazy"
                   />
@@ -1205,7 +1205,7 @@ export default function Home() {
             <h2>{categories[selected].name}</h2>
             <img
               className="dialog-image"
-              src={`/images/${categories[selected].image}.jpg`}
+              src={`/images/${categories[selected].image}.webp`}
               alt={categories[selected].name}
             />
             <p className="dialog-intro">{categories[selected].note}</p>

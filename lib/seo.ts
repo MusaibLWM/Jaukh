@@ -22,7 +22,7 @@ export function createPageMetadata(
       type: "website",
       images: [
         {
-          url: "/images/hero.jpg",
+          url: "/images/hero.webp",
           alt: "JOUKH Indian Restaurant",
         },
       ],
@@ -31,7 +31,7 @@ export function createPageMetadata(
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: ["/images/hero.jpg"],
+      images: ["/images/hero.webp"],
     },
   };
 }

@@ -187,7 +187,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       }
       if (pinned || mobile)
         await page.screenshot({
-          path: `output/previews/objectives-${scenario}.png`,
+          path: `output/previews/objectives-${scenario}.webp`,
         });
       assert.equal(errors.length, 0, errors.join("\n"));
       console.log(

@@ -117,8 +117,8 @@ body {
   background-position: 150% 0;
   content: "";
   pointer-events: none;
-  -webkit-mask: url("/assests/joukh%20white%20logo.png") center / contain no-repeat;
-  mask: url("/assests/joukh%20white%20logo.png") center / contain no-repeat;
+  -webkit-mask: url("/assests/joukh%20white%20logo.webp") center / contain no-repeat;
+  mask: url("/assests/joukh%20white%20logo.webp") center / contain no-repeat;
   z-index: 1;
   animation: hero-logo-shimmer 2.8s ease-in-out infinite;
 }
@@ -791,6 +791,7 @@ body {
   }
   .film-frame {
     height: clamp(420px, 58svh, 520px);
+    container-type: inline-size;
   }
   .story {
     padding: 28px 0 48px;
@@ -1503,7 +1504,7 @@ body {
     gap: 12px;
   }
 
-  .film-caption p { font-size: clamp(26px, 8.2vw, 38px); }
+  .film-caption p { font-size: clamp(22px, 9cqi, 38px); }
 
   .bowl-stage {
     display: grid;

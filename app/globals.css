@@ -464,22 +464,22 @@ p {
 .ingredient-top {
   top: 0;
   height: 22.9167%;
-  background-image: url("/images/biryani-layer-herbs.png");
+  background-image: url("/images/biryani-layer-herbs.webp");
 }
 .ingredient-middle {
   top: 22.9167%;
   height: 26.0417%;
-  background-image: url("/images/biryani-layer-chicken.png");
+  background-image: url("/images/biryani-layer-chicken.webp");
 }
 .ingredient-lower {
   top: 48.9583%;
   height: 21.3542%;
-  background-image: url("/images/biryani-layer-rice.png");
+  background-image: url("/images/biryani-layer-rice.webp");
 }
 .ingredient-bowl {
   top: 70.3125%;
   height: 29.6875%;
-  background-image: url("/images/biryani-layer-bowl.png");
+  background-image: url("/images/biryani-layer-bowl.webp");
 }
 .ingredient-label {
   position: absolute;
