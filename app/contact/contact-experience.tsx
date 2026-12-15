@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   ArrowUpRight,
   Clock3,
@@ -13,6 +12,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
+import { useReservation } from "@/components/reservations/reservation-provider";
 import styles from "./contact.module.css";
 
 const restaurantAddress = {
@@ -23,6 +23,7 @@ const restaurantMapUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4334.333179364254!2d46.76672719999999!3d24.7898683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2effa9f50cd1c1%3A0xf66ca5db3a16a6e7!2sJoukh%20Indian%20Restaurant!5e1!3m2!1sen!2sin!4v1793617836770!5m2!1sen!2sin";
 
 export function ContactExperience() {
+  const { openReservation } = useReservation();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [formNotice, setFormNotice] = useState("");
 
@@ -74,18 +75,15 @@ export function ContactExperience() {
         >
           RESERVE A TABLE <ArrowUpRight size={16} />
         </button> */}
-        <div className="mobile-header-actions">
-          <ThemeToggle />
-          <button
-            className={styles.mobileToggle}
-            type="button"
-            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={mobileNavOpen}
-            onClick={() => setMobileNavOpen((open) => !open)}
-          >
-            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        <button
+          className={styles.mobileToggle}
+          type="button"
+          aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileNavOpen}
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </header>
 
       <section className={styles.hero} aria-labelledby="contact-title">
@@ -263,7 +261,7 @@ export function ContactExperience() {
             <span>STAY A LITTLE</span>
             <Link href="/#experience">The experience</Link>
             <Link href="/#objectives">Our objectives</Link>
-            {/* <Link href="/contact#contact-form">Reservations</Link> */}
+            <Link href="/contact#contact-form">Reservations</Link>
           </div>
           <div className={styles.footerNote}>
             <UtensilsCrossed size={25} aria-hidden="true" />
