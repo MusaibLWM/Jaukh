@@ -209,6 +209,8 @@ export default function Home() {
       { threshold: 0.15 },
     );
     if (film) filmObserver.observe(film);
+    let introTimeout: number | undefined;
+    let disposed = false;
     const ctx = gsap.context(() => {
       if (reduce) {
         gsap.set(".loader", { display: "none" });
@@ -305,27 +307,40 @@ export default function Home() {
           },
         });
       }
-      gsap
-        .timeline()
-        .call(() => lenis?.stop())
-        .from(".loader-brand", { y: 40, opacity: 0, duration: 0.65 })
-        .to(".loader-line span", { scaleX: 1, duration: 0.8 }, "<.15")
-        .to(".loader", {
-          yPercent: -100,
-          duration: 0.95,
-          ease: "power4.inOut",
-          delay: 0.15,
-        })
+      const mobileViewport = window.matchMedia("(max-width: 767px)");
+      const mobileIntro = mobileViewport.matches;
+      const intro = gsap.timeline({ paused: mobileIntro });
+
+      if (mobileIntro) {
+        lenis?.stop();
+        intro
+          .addLabel("hero-ready", 0)
+          .to(".loader-line span", { scaleX: 1, duration: 0.15 }, 0)
+          .to(".loader", { autoAlpha: 0, duration: 0.2, ease: "power1.out" }, 0);
+      } else {
+        intro
+          .call(() => lenis?.stop())
+          .from(".loader-brand", { y: 40, opacity: 0, duration: 0.65 })
+          .to(".loader-line span", { scaleX: 1, duration: 0.8 }, "<.15")
+          .to(".loader", {
+            yPercent: -100,
+            duration: 0.95,
+            ease: "power4.inOut",
+            delay: 0.15,
+          })
+          .addLabel("hero-ready");
+      }
+
+      intro
         .set(".loader", { display: "none" })
         .call(() => lenis?.start())
-        .addLabel("hero-ready")
         .from(
           ".hero-reveal",
           {
             y: 38,
             opacity: 0,
-            stagger: 0.12,
-            duration: 0.9,
+            stagger: mobileIntro ? 0.06 : 0.12,
+            duration: mobileIntro ? 0.5 : 0.9,
             ease: "power3.out",
           },
           "hero-ready",
@@ -347,14 +362,25 @@ export default function Home() {
                   : 0,
             scale: 0.55,
             autoAlpha: 0,
-            duration: 1.35,
-            stagger: 0.1,
+            duration: mobileIntro ? 0.7 : 1.35,
+            stagger: mobileIntro ? 0.05 : 0.1,
             ease: "power3.out",
           },
           "hero-ready+=.12",
         );
-      const mobileFilm = window.matchMedia("(max-width: 767px)");
-      const filmStartWidth = () => (mobileFilm.matches ? "80%" : "68%");
+
+      if (mobileIntro) {
+        const heroImages = Array.from(heroSection?.querySelectorAll("img") ?? []);
+        const revealHero = () => {
+          window.clearTimeout(introTimeout);
+          if (!disposed && intro.paused()) intro.play();
+        };
+
+        introTimeout = window.setTimeout(revealHero, 3500);
+        void Promise.allSettled(heroImages.map((image) => image.decode())).then(revealHero);
+      }
+
+      const filmStartWidth = () => (mobileViewport.matches ? "80%" : "68%");
       gsap
         .timeline({
           scrollTrigger: {
@@ -369,7 +395,7 @@ export default function Home() {
           ".film-frame",
           {
             width: filmStartWidth,
-            y: () => (mobileFilm.matches ? 24 : 140),
+            y: () => (mobileViewport.matches ? 24 : 140),
             autoAlpha: 0,
           },
           {
@@ -562,6 +588,8 @@ export default function Home() {
     document.fonts.ready.then(refresh);
     window.addEventListener("load", refresh);
     return () => {
+      disposed = true;
+      window.clearTimeout(introTimeout);
       mm.revert();
       filmObserver.disconnect();
       film?.pause();
