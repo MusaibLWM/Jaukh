@@ -17,19 +17,12 @@ async function checkMenu(browser, mobile) {
     const cards = page.locator("[data-dish-id]");
     const categories = page.getByRole("group", { name: "Dish category" });
     const preferences = page.getByRole("group", { name: "Dish preference" });
-    const categoryDropdown = page.getByRole("combobox", { name: "Category", exact: true });
-    const preferenceDropdown = page.getByRole("combobox", { name: "Preference", exact: true });
     const categoryJump = page.getByRole("button", { name: "Jump to a category", exact: true });
     const shortcuts = page.getByRole("navigation", { name: "Menu shortcuts", exact: true });
-    const chooseCategory = (name) => mobile
-      ? categoryDropdown.selectOption({ label: name })
-      : categories.getByRole("button", { name, exact: true }).click();
-    const choosePreference = (name) => mobile
-      ? preferenceDropdown.selectOption({ label: name })
-      : preferences.getByRole("button", { name, exact: true }).click();
-    assert.equal(await categoryDropdown.isVisible(), mobile);
+    assert.equal(await page.getByRole("combobox").count(), 0);
     assert.equal(await categoryJump.isVisible(), mobile);
     assert.equal(await categories.isVisible(), !mobile);
+    assert.equal(await preferences.isVisible(), !mobile);
     const dialog = page.getByRole("dialog");
     assert.equal(await cards.count(), 11);
     assert.equal(await page.getByRole("heading", { name: "Small plates" }).count(), 1);
@@ -82,10 +75,12 @@ async function checkMenu(browser, mobile) {
       await dialog.waitFor({ state: "hidden" });
     }
 
-    await chooseCategory("Curries");
-    assert.equal(await cards.count(), 2);
-    await choosePreference("Vegetarian");
-    assert.equal(await cards.count(), 1);
+    if (!mobile) {
+      await categories.getByRole("button", { name: "Curries", exact: true }).click();
+      assert.equal(await cards.count(), 2);
+      await preferences.getByRole("button", { name: "Vegetarian", exact: true }).click();
+      assert.equal(await cards.count(), 1);
+    }
     await cards.getByRole("button", { name: "Golden cauliflower curry" }).click();
     await dialog.waitFor();
     assert(await dialog.getByRole("heading", { name: "Golden cauliflower curry" }).isVisible());
@@ -93,42 +88,38 @@ async function checkMenu(browser, mobile) {
     await dialog.getByRole("button", { name: "Close dish details" }).click();
     await dialog.waitFor({ state: "hidden" });
 
-    await chooseCategory("Rice");
-    assert.equal(await cards.count(), 0);
-    await page.getByRole("heading", { name: "No dishes match these filters." }).waitFor();
-    await page.getByRole("button", { name: "Show all dishes" }).click();
-    assert.equal(await cards.count(), 11);
-    if (mobile) {
-      assert.equal(await categoryDropdown.inputValue(), "all");
-      assert.equal(await preferenceDropdown.inputValue(), "all");
+    if (!mobile) {
+      await categories.getByRole("button", { name: "Rice", exact: true }).click();
+      assert.equal(await cards.count(), 0);
+      await page.getByRole("heading", { name: "No dishes match these filters." }).waitFor();
+      await page.getByRole("button", { name: "Show all dishes" }).click();
+      assert.equal(await cards.count(), 11);
+      await preferences.getByRole("button", { name: "Seafood", exact: true }).click();
+      assert.deepEqual(
+        await cards.evaluateAll((items) => items.map((item) => item.dataset.dishId)),
+        ["glazed-shrimp-biryani", "shrimp-citrus-salad"],
+      );
     }
-    await choosePreference("Seafood");
-    assert.deepEqual(
-      await cards.evaluateAll((items) => items.map((item) => item.dataset.dishId)),
-      ["glazed-shrimp-biryani", "shrimp-citrus-salad"],
-    );
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (mobile) {
       await categoryJump.click();
       assert.equal(await shortcuts.getByRole("listitem").count(), 11);
-      await shortcuts.getByRole("button", { name: "Salads", exact: true }).click();
-      await page.waitForFunction(() => document.activeElement?.id === "section-salads");
-      assert.equal(await preferenceDropdown.inputValue(), "seafood");
+      await shortcuts.getByRole("link", { name: "Salads", exact: true }).tap();
+      await page.waitForURL((url) => url.hash === "#section-salads");
       await categoryJump.click();
-      await shortcuts.getByRole("button", { name: "Curries", exact: true }).click();
+      await shortcuts.getByRole("link", { name: "Curries", exact: true }).tap();
       await page.waitForFunction(() => {
-        const heading = document.activeElement;
-        return heading?.id === "section-curries" && Math.abs(heading.getBoundingClientRect().top - 90) < 2;
+        const heading = document.getElementById("section-curries");
+        return location.hash === "#section-curries" && heading && Math.abs(heading.getBoundingClientRect().top - 90) < 2;
       });
-      assert.equal(await preferenceDropdown.inputValue(), "all");
       assert.equal(await cards.count(), 11);
       await categoryJump.click();
-      await shortcuts.getByRole("button", { name: "Spiced kebabs over colorful slaw", exact: true }).click();
-      await page.waitForFunction(() => document.activeElement?.id === "dish-spiced-kebabs");
+      await shortcuts.getByRole("link", { name: "Spiced kebabs over colorful slaw", exact: true }).tap();
+      await page.waitForURL((url) => url.hash === "#dish-spiced-kebabs");
       assert.equal(await shortcuts.isVisible(), false);
       await categoryJump.click();
-      await shortcuts.getByRole("button", { name: "All dishes", exact: true }).click();
-      await page.waitForFunction(() => document.activeElement?.id === "menu-dishes");
+      await shortcuts.getByRole("link", { name: "All dishes", exact: true }).tap();
+      await page.waitForURL((url) => url.hash === "#menu-dishes");
       await page.getByRole("button", { name: "Light mode", exact: true }).tap();
       assert.equal(await menu.evaluate((element) => getComputedStyle(element).colorScheme), "light");
       await page.getByRole("button", { name: "Open navigation" }).tap();

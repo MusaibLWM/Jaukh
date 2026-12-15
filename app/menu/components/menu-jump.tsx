@@ -22,9 +22,9 @@ const groups = categories
 export function MenuJump({ onJump }: { onJump: (category: MenuCategory, dish?: MenuDish) => void }) {
   const popover = useRef<HTMLElement>(null);
 
-  function jump(category: MenuCategory, dish?: MenuDish) {
-    popover.current?.hidePopover();
+  function prepareJump(category: MenuCategory, dish?: MenuDish) {
     onJump(category, dish);
+    popover.current?.hidePopover?.();
   }
 
   return (
@@ -37,10 +37,10 @@ export function MenuJump({ onJump }: { onJump: (category: MenuCategory, dish?: M
 
       <nav ref={popover} id="menu-shortcuts" popover="auto" className={styles.jumpPopover} aria-label="Menu shortcuts">
         <div className={styles.jumpHeader}>
-          <button className={styles.jumpCategory} type="button" onClick={() => jump("all")}>
+          <a className={styles.jumpCategory} href="#menu-dishes" onClick={() => prepareJump("all")}>
             <List size={17} aria-hidden="true" />
             All dishes
-          </button>
+          </a>
           <button className={styles.jumpClose} type="button" popoverTarget="menu-shortcuts" popoverTargetAction="hide" aria-label="Close menu shortcuts">
             <X size={19} aria-hidden="true" />
           </button>
@@ -50,17 +50,17 @@ export function MenuJump({ onJump }: { onJump: (category: MenuCategory, dish?: M
             const Icon = categoryIcons[id];
             return (
               <div className={styles.jumpGroup} key={id}>
-                <button className={styles.jumpCategory} type="button" onClick={() => jump(id)}>
+                <a className={styles.jumpCategory} href={`#section-${id}`} onClick={() => prepareJump(id)}>
                   <Icon size={18} aria-hidden="true" />
                   <span>{label}</span>
                   <ChevronRight size={16} aria-hidden="true" />
-                </button>
+                </a>
                 <ul className={styles.jumpDishes}>
                   {dishes.map((dish) => (
                     <li key={dish.id}>
-                      <button className={styles.jumpDish} type="button" onClick={() => jump(id, dish)}>
+                      <a className={styles.jumpDish} href={`#dish-${dish.id}`} onClick={() => prepareJump(id, dish)}>
                         {dish.name}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>

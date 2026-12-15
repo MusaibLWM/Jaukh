@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -23,7 +24,6 @@ export function MenuExplorer() {
   const [preference, setPreference] = useState<MenuPreference>("all");
   const [selectedDish, setSelectedDish] = useState<MenuDish | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [jumpRequest, setJumpRequest] = useState<{ id: string } | null>(null);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "development") return;
@@ -56,17 +56,6 @@ export function MenuExplorer() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!jumpRequest) return;
-
-    const destination = document.getElementById(jumpRequest.id);
-    if (!destination) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    destination.focus({ preventScroll: true });
-    destination.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  }, [jumpRequest]);
-
   const dishes = menuDishes.filter(
     (dish) =>
       (category === "all" || dish.category === category) &&
@@ -81,20 +70,20 @@ export function MenuExplorer() {
     setPreference("all");
   }
 
-  function jumpToMenuItem(target: MenuCategory, dish?: MenuDish) {
-    if (target === "all") {
-      resetFilters();
-      setJumpRequest({ id: "menu-dishes" });
-      return;
-    }
-
-    if (category !== target) setCategory("all");
-    const matchesPreference = dish
+  function revealMenuDestination(target: MenuCategory, dish?: MenuDish) {
+    const nextCategory = category === target ? category : "all";
+    const matchesPreference = target !== "all" && (dish
       ? dish.preference === preference
-      : menuDishes.some((item) => item.category === target && item.preference === preference);
+      : menuDishes.some((item) => item.category === target && item.preference === preference));
+    const nextPreference = matchesPreference ? preference : "all";
 
-    if (preference !== "all" && !matchesPreference) setPreference("all");
-    setJumpRequest({ id: dish ? `dish-${dish.id}` : `section-${target}` });
+    if (nextCategory === category && nextPreference === preference) return;
+
+    // Render filtered-out destinations before the browser follows the fragment link.
+    flushSync(() => {
+      setCategory(nextCategory);
+      setPreference(nextPreference);
+    });
   }
 
   return (
@@ -141,7 +130,7 @@ export function MenuExplorer() {
         </div>
       </header>
 
-      <MenuJump onJump={jumpToMenuItem} />
+      <MenuJump onJump={revealMenuDestination} />
 
       <main>
         <section className={styles.hero} aria-labelledby="menu-title">
