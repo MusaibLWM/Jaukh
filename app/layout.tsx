@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { siteUrl } from "@/lib/site";
+import { restoreThemeScript } from "@/lib/theme";
 import { ReservationProvider } from "@/components/reservations/reservation-provider";
 import "./globals.css";
 import "./editorial.css";
@@ -81,12 +82,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#100e0d",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" className={`${manrope.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreThemeScript }} />
+      </head>
       <body>
         <ReservationProvider>{children}</ReservationProvider>
       </body>

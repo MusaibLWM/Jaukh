@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { FloatingFoodHero } from "@/components/ui/hero-section-7";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { CircularGallery } from "@/components/ui/circular-gallery-2";
 import { ObjectivesSection } from "@/components/sections/objectives/objectives-gallery";
 import {
@@ -159,10 +160,11 @@ export default function Home() {
     const tick = (t: number) => lenis?.raf(t * 1000);
     gsap.ticker.add(tick);
     const mm = gsap.matchMedia();
-    const setupDishCarousel = () => {
+    const setupDishCarousel = (getHeaderOffset = () => 0) => {
       const cards = gsap.utils.toArray<HTMLElement>(".dish-card");
       if (cards.length < 2) return;
       const lastCard = cards[cards.length - 1];
+      const carouselStart = () => `top ${getHeaderOffset()}px`;
       const carouselEnd = () => `+=${window.innerHeight * (cards.length - 1)}`;
 
       gsap.to(".dish-track", {
@@ -170,25 +172,16 @@ export default function Home() {
           window.innerWidth / 2 -
           (lastCard.offsetLeft + lastCard.offsetWidth / 2),
         ease: "none",
+        onUpdate(this: gsap.core.Tween) {
+          setActiveDish(Math.round(this.progress() * (cards.length - 1)));
+        },
         scrollTrigger: {
           trigger: ".plate-section",
-          start: "top top",
+          start: carouselStart,
           end: carouselEnd,
           pin: true,
           scrub: 1,
           invalidateOnRefresh: true,
-          onUpdate: (trigger) =>
-            setActiveDish(
-              Number.isFinite(trigger.progress)
-                ? Math.max(
-                    0,
-                    Math.min(
-                      plateImages.length - 1,
-                      Math.round(trigger.progress * (cards.length - 1)),
-                    ),
-                  )
-                : 0,
-            ),
         },
       });
       gsap.to(cards, {
@@ -196,7 +189,7 @@ export default function Home() {
         ease: "none",
         scrollTrigger: {
           trigger: ".plate-section",
-          start: "top top",
+          start: carouselStart,
           end: carouselEnd,
           scrub: 1,
           invalidateOnRefresh: true,
@@ -360,6 +353,8 @@ export default function Home() {
           },
           "hero-ready+=.12",
         );
+      const mobileFilm = window.matchMedia("(max-width: 767px)");
+      const filmStartWidth = () => (mobileFilm.matches ? "100%" : "68%");
       gsap
         .timeline({
           scrollTrigger: {
@@ -367,13 +362,18 @@ export default function Home() {
             start: "top 92%",
             end: "top 10%",
             scrub: 1,
+            invalidateOnRefresh: true,
           },
         })
         .fromTo(
           ".film-frame",
-          { width: "68%", y: 140, autoAlpha: 0 },
           {
-            width: "68%",
+            width: filmStartWidth,
+            y: () => (mobileFilm.matches ? 24 : 140),
+            autoAlpha: 0,
+          },
+          {
+            width: filmStartWidth,
             y: 0,
             autoAlpha: 1,
             duration: 0.4,
@@ -555,7 +555,7 @@ export default function Home() {
             },
           },
         );
-        setupDishCarousel();
+        setupDishCarousel(() => header?.offsetHeight ?? 0);
       });
     }, root);
     const refresh = () => ScrollTrigger.refresh();
@@ -667,14 +667,18 @@ export default function Home() {
         {/* <button className="button button-small" onClick={reserve}>
           RESERVE A TABLE <ArrowUpRight size={15} />
         </button> */}
-        <button
-          className="mobile-toggle"
-          aria-label={mobile ? "Close navigation" : "Open navigation"}
-          aria-expanded={mobile}
-          onClick={() => setMobile(!mobile)}
-        >
-          {mobile ? <X /> : <Menu />}
-        </button>
+        <div className="mobile-header-actions">
+          <ThemeToggle />
+          <button
+            className="mobile-toggle"
+            type="button"
+            aria-label={mobile ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobile}
+            onClick={() => setMobile(!mobile)}
+          >
+            {mobile ? <X /> : <Menu />}
+          </button>
+        </div>
       </header>
       <main id="main">
         <FloatingFoodHero
@@ -926,27 +930,21 @@ export default function Home() {
               <span>01 / THE FINISHING TOUCH</span>
               <h3>Fresh from nature.</h3>
               <p>
-                Fragrant mint, whole spices
-                <br />
-                and a little saffron magic.
+                Fragrant mint, whole spices and a little saffron magic.
               </p>
             </div>
             <div className="ingredient-label label-heart">
               <span>02 / THE HEART</span>
               <h3>Time. Care. Flavour.</h3>
               <p>
-                Richly spiced and slow-cooked.
-                <br />
-                Always worth the wait.
+                Richly spiced and slow-cooked. Always worth the wait.
               </p>
             </div>
             <div className="ingredient-label label-rice">
               <span>03 / THE FOUNDATION</span>
               <h3>Every grain matters.</h3>
               <p>
-                Fluffy basmati, layered with
-                <br />
-                warmth and tradition.
+                Fluffy basmati, layered with warmth and tradition.
               </p>
             </div>
           </div>

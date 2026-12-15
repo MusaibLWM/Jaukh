@@ -620,9 +620,40 @@ a.detailItem:hover p {
 }
 
 @media (max-width: 767px) {
+  :global(html[data-theme="light"]) .contactPage {
+    --panel-bg: var(--surface);
+    --text: var(--ink);
+    --muted: #6d584e;
+    --gold: #805021;
+    --line: var(--border);
+
+    :is(.header, .navigation.navigationOpen) { background: rgb(255 248 239 / 96%); }
+    :is(.brand, .footerBrand) img { filter: var(--light-logo-filter); }
+    :is(.navigation a, .contactForm label, .detailItem p) { color: var(--text); }
+    :is(.contactForm input, .contactForm select, .contactForm textarea) {
+      background: var(--ivory);
+      border-color: var(--line);
+      color-scheme: light;
+    }
+    :is(.contactForm input, .contactForm select, .contactForm textarea):focus {
+      background: var(--surface);
+      border-color: var(--gold);
+    }
+    .detailItem div > span,
+    .contactForm :is(input, textarea)::placeholder {
+      color: var(--muted);
+    }
+    :is(.mapFrame, .mapLabel, .mapLink, .footer) { background: var(--surface); }
+    .mapFrame iframe { opacity: 1; filter: none; }
+    :is(.footer, .footerNote, .footerBottom) { color: var(--text); }
+    .footerBottom { border-color: var(--line); }
+  }
+}
+
+@media (max-width: 767px) {
   .header {
     height: 78px;
-    padding: 0 20px;
+    padding: 0 var(--mobile-gutter);
   }
 
   .brand {
@@ -650,8 +681,7 @@ a.detailItem:hover p {
   .navigation.navigationOpen {
     position: absolute;
     top: 70px;
-    right: 14px;
-    left: 14px;
+    inset-inline: var(--mobile-gutter);
     display: flex;
     align-items: stretch;
     flex-direction: column;
@@ -688,12 +718,13 @@ a.detailItem:hover p {
   .mobileToggle {
     display: grid;
     flex: 0 0 auto;
-    margin-left: 9px;
+    width: 44px;
+    height: 44px;
   }
 
   .hero {
     min-height: 400px;
-    padding: 65px 22px 55px;
+    padding: 65px var(--mobile-gutter) 55px;
   }
 
   .hero h1 {
@@ -708,7 +739,12 @@ a.detailItem:hover p {
 
   .contactSection,
   .mapSection {
-    width: calc(100% - 40px);
+    width: calc(100% - 2 * var(--mobile-gutter));
+  }
+
+  .contactForm,
+  .detailsCard {
+    padding-inline: var(--mobile-gutter);
   }
 
   .contactSection {
@@ -749,7 +785,7 @@ a.detailItem:hover p {
   }
 
   .footer {
-    padding: 45px 20px 23px;
+    padding: 45px var(--mobile-gutter) 23px;
   }
 
   .footerTop {

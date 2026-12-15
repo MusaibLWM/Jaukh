@@ -651,13 +651,15 @@ body {
     width: 92px;
     height: 92px;
   }
+  .site-shell { --home-mobile-header-height: 80px; }
+
   .header {
-    height: 80px;
-    padding: 0 22px;
+    height: var(--home-mobile-header-height);
+    padding: 0 var(--mobile-gutter);
   }
   .hero.editorial-hero {
-    min-height: calc(100svh - 80px);
-    padding: 180px 22px;
+    min-height: calc(100svh - var(--home-mobile-header-height));
+    padding: 180px var(--mobile-gutter);
   }
   .header .brand {
     gap: 7px;
@@ -784,8 +786,8 @@ body {
     font-size: 10px;
   }
   .film-section {
-    padding: 0 16px;
-    margin-top: 120px;
+    padding-inline: var(--mobile-gutter);
+    margin-top: clamp(28px, 6svh, 48px);
   }
   .film-frame {
     height: clamp(420px, 58svh, 520px);
@@ -798,7 +800,7 @@ body {
     margin: 0 0 12px;
   }
   .story-copy {
-    padding: 0 26px;
+    padding-inline: var(--mobile-gutter);
   }
   .story .story-text {
     font-size: 18px;
@@ -814,20 +816,23 @@ body {
     font-size: 1.25rem;
   }
   .dining-showcase {
-    padding-top: 50px;
-    padding-bottom: 85px;
+    display: grid;
+    gap: 28px;
+    padding-block: 36px 44px;
   }
   .showcase-row {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 0;
   }
   .showcase-copy {
-    padding: 30px;
-    min-height: 340px;
+    padding: 24px var(--mobile-gutter);
+    min-height: 0;
   }
   .showcase-copy h2 {
-    font-size: 32px;
+    margin-bottom: 14px;
+    font-size: clamp(25px, 6.7vw, 32px);
+    text-wrap: balance;
   }
   .showcase-copy p {
     font-size: 15px;
@@ -841,11 +846,9 @@ body {
     font-size: 15px;
   }
   .showcase-photo {
-    height: 320px;
+    height: auto;
     min-height: 0;
-  }
-  .showcase-row-reverse {
-    gap: 0;
+    aspect-ratio: 4 / 3;
   }
   .highlights,
   .vision {
@@ -894,8 +897,7 @@ body {
     width: 100%;
   }
   .footer {
-    padding-left: 25px;
-    padding-right: 25px;
+    padding-inline: var(--mobile-gutter);
   }
 }
 
@@ -987,8 +989,26 @@ body {
 }
 
 .film-frame {
+  --film-text: #fff6ed;
   border: 1px solid rgb(229 191 125 / 18%);
   box-shadow: 0 32px 90px rgb(0 0 0 / 35%);
+}
+
+.film-shade {
+  background: linear-gradient(180deg, #100a08b8, transparent 32%, transparent 45%, #100a08eb);
+  pointer-events: none;
+}
+
+.film-top,
+.film-caption {
+  color: var(--film-text);
+  text-shadow: 0 2px 10px #000b;
+}
+
+.film-control {
+  flex: 0 0 auto;
+  color: var(--film-text);
+  background: #100a08a8;
 }
 
 .story .story-text {
@@ -1198,7 +1218,7 @@ body {
   }
 
   .menu-section.section-wrap {
-    width: calc(100% - 44px);
+    width: calc(100% - 2 * var(--mobile-gutter));
   }
 
   .nav.nav-open {
@@ -1473,7 +1493,84 @@ body {
 
 @media (max-width: 767px) {
   .film-top {
+    inset-inline: 18px;
     font-size: 8px;
+  }
+
+  .film-caption {
+    inset-inline: 18px;
+    bottom: 22px;
+    gap: 12px;
+  }
+
+  .film-caption p { font-size: clamp(26px, 8.2vw, 38px); }
+
+  .bowl-stage {
+    display: grid;
+    height: auto;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .bowl-art {
+    position: relative;
+    inset: auto;
+    width: min(100%, 280px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .ingredient-label {
+    position: static;
+    width: auto;
+    max-width: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .plate-section {
+    --mobile-plate-size: min(72vw, 300px, 43svh);
+    height: auto;
+    min-height: 0;
+    gap: 16px;
+    padding: 24px 0 42px;
+  }
+
+  .plate-section > .eyebrow,
+  .plate-section .dish-active-name { position: static; }
+
+  .plate-section .dish-gallery {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+
+  .plate-section .dish-track {
+    padding-inline: calc((100vw - var(--mobile-plate-size)) / 2);
+  }
+
+  .plate-section .dish-card {
+    width: var(--mobile-plate-size);
+    height: var(--mobile-plate-size);
+  }
+
+  .plate-section .dish-active-name {
+    margin: 0;
+    padding-inline: var(--mobile-gutter);
+    text-wrap: balance;
+  }
+
+  .plate-bottom {
+    position: static;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    padding-inline: var(--mobile-gutter);
+    text-align: center;
   }
 
   .plate-bottom .text-link {
@@ -1482,5 +1579,67 @@ body {
 
   .footer-bottom {
     font-size: 8px;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .plate-section { min-height: calc(100svh - var(--home-mobile-header-height)); }
+}
+
+@media (max-width: 767px) and (max-height: 500px) {
+  .plate-section {
+    --mobile-plate-size: min(72vw, 31svh, max(56px, calc(100svh - 246px)));
+    gap: 8px;
+    padding-block: 12px 14px;
+  }
+
+  .plate-section .dish-active-name { font-size: clamp(21px, 5vmin, 27px); }
+  .plate-bottom { gap: 2px; }
+  .plate-bottom p, .plate-bottom .text-link { font-size: 14px; }
+  .plate-bottom p { line-height: 1.45; }
+}
+
+@media (max-width: 767px) {
+  html[data-theme="light"] {
+    --light-logo-filter: brightness(0);
+
+    .site-shell .header { background: rgb(255 248 239 / 92%); }
+    .site-shell .nav.nav-open { background: var(--surface); border-color: var(--border); }
+
+    .site-shell :is(.brand-emblem, .hero-center-emblem, .travelling-logo, .loader-emblem img) {
+      filter: var(--light-logo-filter);
+    }
+
+    .editorial-hero .hero-logo-slot::after { display: none; }
+    .editorial-hero .hero-name { color: var(--ink); text-shadow: none; }
+    .hero-swirls { color: rgb(128 80 33 / 28%); }
+    .hero.editorial-hero { background: radial-gradient(ellipse at 50% 45%, #f4ddc02e, transparent 65%); }
+    .loader { background: var(--site-gradient); }
+
+    .site-shell :is(.showcase-copy, .menu-card, .footer) {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .site-shell .footer {
+      color: var(--ink);
+
+      .footer-top > div:first-child > p,
+      .footer-bottom { color: var(--muted); }
+
+      .footer-bottom { border-color: var(--border); }
+    }
+
+    .site-shell :is(.footer .brand-wordmark, .footer-note, .story .story-text, .showcase-link:hover) {
+      color: var(--ink);
+    }
+
+    .site-shell :is(.menu-info p, .ingredient-label span, .ingredients-foot, .plate-bottom, .loader-brand > span, .loader > p) {
+      color: var(--muted);
+    }
+
+    .site-shell .detail-dialog :is(input, select) {
+      background: var(--surface);
+      border-color: var(--border);
+    }
   }
 }

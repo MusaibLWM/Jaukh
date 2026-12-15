@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   ArrowUpRight,
   Clock3,
@@ -73,15 +74,18 @@ export function ContactExperience() {
         >
           RESERVE A TABLE <ArrowUpRight size={16} />
         </button> */}
-        <button
-          className={styles.mobileToggle}
-          type="button"
-          aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={mobileNavOpen}
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="mobile-header-actions">
+          <ThemeToggle />
+          <button
+            className={styles.mobileToggle}
+            type="button"
+            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </header>
 
       <section className={styles.hero} aria-labelledby="contact-title">

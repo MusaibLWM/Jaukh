@@ -20,7 +20,7 @@
 
 .header {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   background: #171210;
   color: var(--ink);
 }
@@ -160,14 +160,7 @@
 
 .heroArt::after { inset: -2%; border-style: dashed; border-color: #d8a67445; }
 
-.heroArt img,
-.dishPhoto {
-  translate: calc(var(--orbit-x, 0) * var(--orbit-radius))
-    calc(var(--orbit-y, -1) * var(--orbit-radius));
-}
-
 .heroArt img {
-  --orbit-radius: 22px;
   object-fit: contain;
   filter: drop-shadow(0 24px 20px #090605ab);
   transform: rotate(-8deg) scale(1.04);
@@ -184,6 +177,8 @@
   padding-block: 3px 15px;
   border-bottom: 1px solid var(--line);
 }
+
+.mobileFilters { display: none; }
 
 .categoryFilters,
 .preferenceFilters { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
@@ -265,7 +260,6 @@
 }
 
 .dishPhoto {
-  --orbit-radius: 7px;
   position: relative;
   align-self: center;
   aspect-ratio: 1;
@@ -273,16 +267,13 @@
   background: radial-gradient(circle, #473228, #38271f 66%, transparent 68%);
 }
 
-.dishCard:nth-child(even) .dishPhoto { --orbit-radius: -7px; }
-
 .dishPhoto img,
 .detailArt img {
   object-fit: contain;
   filter: drop-shadow(0 6px 4px #09060580);
 }
 
-.dishPhoto img { padding: 5%; transition: transform 200ms ease; }
-.dishCard:is(:hover, :focus-within) .dishPhoto img { transform: scale(1.06) rotate(-3deg); }
+.dishPhoto img { padding: 5%; }
 
 .dishTitleLine {
   display: flex;
@@ -380,6 +371,12 @@
   .dishCard:hover .chilliBurst svg { opacity: 1; transform: var(--chilli-transform); }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .heroArt img, .dishPhoto img { transition: transform 220ms ease-out; }
+  .heroArt:hover img { transform: rotate(-4deg) scale(1.08); }
+  .dishCard:hover .dishPhoto img { transform: rotate(-3deg) scale(1.05); }
+}
+
 .dishArrow {
   position: absolute;
   bottom: 12px;
@@ -473,37 +470,79 @@
   .dishCard { gap: 12px; }
 }
 
-@media (max-width: 760px) {
-  .shell { width: calc(100% - 36px); }
+@media (max-width: 767px) {
+  .shell { width: calc(100% - 2 * var(--mobile-gutter)); }
   .heroInner { min-height: 300px; }
   .hero h1 { font-size: clamp(43px, 7.5vw, 56px); }
   .dishList { grid-template-columns: 1fr; }
   .dishCard { min-height: 114px; }
+
+  .filterDock { display: block; padding: 0 0 12px; }
+  .categoryFilters, .preferenceFilters { display: none; }
+
+  .mobileFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mobileFilters label {
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .selectControl { position: relative; display: block; }
+
+  .selectControl select {
+    appearance: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 26px 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .selectControl svg {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    translate: 0 -50%;
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  .selectControl select:focus-visible { outline-offset: 2px; }
+
+  .menuNote { margin-block: 10px 16px; }
 }
 
 @media (max-width: 600px) {
   .headerInner { min-height: 64px; }
   .mobileToggle { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #84594a; border-radius: 4px; color: var(--ink); background: transparent; }
   .navigation { display: none; }
-  .navigationOpen { position: absolute; inset: 100% 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 14px; background: #171210; }
+  .navigationOpen { position: absolute; inset: 100% 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--mobile-gutter) 14px; background: #171210; }
   .navigation a { padding: 12px 0; }
   .heroInner { grid-template-columns: 1fr 0.65fr; min-height: 0; gap: 0; padding-block: 30px; }
   .hero h1 { font-size: clamp(36px, 8.5vw, 51px); }
   .heroArt { width: min(105%, 200px); }
-  .heroArt img { --orbit-radius: 9px; }
   .heroCopy > p:not(.eyebrow) { max-width: 23ch; font-size: 13px; }
   .heroCopy .eyebrow { font-size: 9px; letter-spacing: 0.12em; }
   .browseLink { margin-top: 15px; }
   .menuContent { padding-block: 18px 34px; }
-  .menuNote { margin-bottom: 16px; }
-  .filterDock { gap: 7px; padding-bottom: 10px; }
-  .categoryFilters, .preferenceFilters { gap: 3px; }
-  .categoryFilters { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .categoryFilters button, .preferenceFilters button { min-height: 38px; padding-inline: 9px; font-size: 12px; }
   .menuSection { padding: 16px 13px; }
   .dishCard { grid-template-columns: clamp(62px, 21vw, 90px) minmax(0, 1fr); gap: 10px; }
-  .dishCard .dishPhoto { --orbit-radius: 4px; }
-  .dishCard:nth-child(even) .dishPhoto { --orbit-radius: -4px; }
   .dishTitleLine { gap: 5px; }
   .description { font-size: 12px; }
   .dishMeta { gap: 5px 7px; }
@@ -512,8 +551,35 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroArt img, .dishPhoto { translate: none; }
-  .browseLink, .dishPhoto img, .chilliBurst svg, .dishArrow { transition: none; }
-  .dishCard:is(:hover, :focus-within) .dishPhoto img { transform: none; }
+  .browseLink, .chilliBurst svg, .dishArrow { transition: none; }
   .detailDialog[open] { animation: none; }
+}
+
+@media (max-width: 767px) {
+  :global(html[data-theme="light"]) .menuPage {
+    --paper: var(--ivory);
+    --panel: #fff0e5;
+    --ink: #35251d;
+    --muted: #6d5146;
+    --red: #a33528;
+    --gold: #805021;
+    --line: #dec8b4;
+    color-scheme: light;
+
+    :is(.header, .navigationOpen, .footer) { background: var(--surface); }
+    .header { border-bottom: 1px solid var(--line); }
+    .brand img { filter: var(--light-logo-filter); }
+    .navigation a { color: var(--muted); }
+    .navigation a:is(:hover, [aria-current="page"]) { color: var(--ink); }
+    .hero { background: radial-gradient(ellipse at 75% 52%, #f0cdb0, transparent 65%), #f9e7d6; }
+    .heroArt::before { border-color: #af805a80; }
+    .heroArt::after { border-color: #af805a65; }
+    .heroArt img { filter: drop-shadow(0 14px 12px #5c34183d); }
+    .menuSection { background: linear-gradient(120deg, var(--panel), var(--surface)); }
+    .dishPhoto { background: radial-gradient(circle, #f6ccba, #f9dbcd 66%, transparent 68%); }
+    .detailArt { background: radial-gradient(circle, #f6d1be, var(--panel) 68%); }
+    .vegetarian { color: #416034; }
+    .dishCard[data-spice-level="3"] .spice { color: #962d22; }
+    :is(.chilliIcons, .chilliBurst) svg { color: #ae3428; }
+  }
 }

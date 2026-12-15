@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import {
   categories,
   preferences,
@@ -21,6 +22,32 @@ export function MenuFilters({
 }: MenuFiltersProps) {
   return (
     <div className={styles.filterDock} aria-label="Filter the menu">
+      <div className={styles.mobileFilters}>
+        <label>
+          Category
+          <span className={styles.selectControl}>
+            <select
+              value={category}
+              onChange={(event) => onCategory(event.currentTarget.value as MenuCategory)}
+            >
+              {categories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </span>
+        </label>
+        <label>
+          Preference
+          <span className={styles.selectControl}>
+            <select
+              value={preference}
+              onChange={(event) => onPreference(event.currentTarget.value as MenuPreference)}
+            >
+              {preferences.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </span>
+        </label>
+      </div>
       <div
         className={styles.categoryFilters}
         role="group"

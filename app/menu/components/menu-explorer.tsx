@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ArrowDown, ArrowUp, ChevronRight, Menu, X } from "lucide-react";
 import { categories, formatPrice, menuDishes, type MenuCategory, type MenuDish, type MenuPreference } from "../menu-data";
 import { MenuFilters } from "./menu-filters";
@@ -17,37 +18,10 @@ const navigation = [
 ];
 
 export function MenuExplorer() {
-  const menuRoot = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState<MenuCategory>("all");
   const [preference, setPreference] = useState<MenuPreference>("all");
   const [selectedDish, setSelectedDish] = useState<MenuDish | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-
-  useEffect(() => {
-    const root = menuRoot.current;
-    if (!root) return;
-
-    const orbitStyle = root.style;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    function updateOrbit() {
-      if (reducedMotion.matches) return;
-
-      // One revolution per 500 pixels of scrolling, with no idle motion.
-      const angle = (window.scrollY / 500) * 2 * Math.PI;
-      orbitStyle.setProperty("--orbit-x", String(Math.sin(angle)));
-      orbitStyle.setProperty("--orbit-y", String(-Math.cos(angle)));
-    }
-
-    updateOrbit();
-    window.addEventListener("scroll", updateOrbit, { passive: true });
-    reducedMotion.addEventListener("change", updateOrbit);
-
-    return () => {
-      window.removeEventListener("scroll", updateOrbit);
-      reducedMotion.removeEventListener("change", updateOrbit);
-    };
-  }, []);
 
   const dishes = menuDishes.filter(
     (dish) =>
@@ -64,7 +38,7 @@ export function MenuExplorer() {
   }
 
   return (
-    <div ref={menuRoot} className={styles.menuPage} id="menu-top">
+    <div className={styles.menuPage} id="menu-top">
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.headerInner}`}>
           <Link className={styles.brand} href="/" aria-label="Joukh home">
@@ -87,16 +61,19 @@ export function MenuExplorer() {
               </Link>
             ))}
           </nav>
-          <button
-            className={styles.mobileToggle}
-            type="button"
-            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={mobileNavOpen}
-            aria-controls="menu-navigation"
-            onClick={() => setMobileNavOpen(!mobileNavOpen)}
-          >
-            {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
+          <div className="mobile-header-actions">
+            <ThemeToggle />
+            <button
+              className={styles.mobileToggle}
+              type="button"
+              aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileNavOpen}
+              aria-controls="menu-navigation"
+              onClick={() => setMobileNavOpen(!mobileNavOpen)}
+            >
+              {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
+            </button>
+          </div>
         </div>
       </header>
 
