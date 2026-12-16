@@ -749,7 +749,7 @@ export default function Home() {
           <article className="showcase-row showcase-row-reverse reveal">
             <div className="showcase-photo">
               <img
-                src="/newsite/images/objectives/community.webp"
+                src="/newsite/images/objectives/bringing-people-together.webp"
                 alt="An inviting restaurant dining room for shared meals and celebrations"
                 loading="lazy"
               />

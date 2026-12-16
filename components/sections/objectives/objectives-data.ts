@@ -8,15 +8,15 @@ export const objectives = [
     position: "50% 55%",
     theme: "THE FOOD",
   },
-  {
-    title: "Put guests first",
-    description:
-      "Provide fast, friendly and respectful service, and listen closely to guest feedback.",
-    image: "/newsite/images/objectives/guest.webp",
-    alt: "A server carrying freshly prepared dishes through a warmly lit restaurant",
-    position: "40% 50%",
-    theme: "THE WELCOME",
-  },
+  // {
+  //   title: "Put guests first",
+  //   description:
+  //     "Provide fast, friendly and respectful service, and listen closely to guest feedback.",
+  //   image: "/newsite/images/objectives/guest.webp",
+  //   alt: "A server carrying freshly prepared dishes through a warmly lit restaurant",
+  //   position: "40% 50%",
+  //   theme: "THE WELCOME",
+  // },
   {
     title: "Uphold cleanliness and food safety",
     description:
@@ -39,7 +39,7 @@ export const objectives = [
     title: "Grow with our community",
     description:
       "Build lasting relationships through social media, special occasions and local engagement.",
-    image: "/newsite/images/objectives/community.webp",
+    image: "/newsite/images/objectives/grow-our-community.webp",
     alt: "People sharing dishes and conversation around a family dining table",
     position: "50% 58%",
     theme: "THE CONNECTION",
@@ -53,13 +53,13 @@ export const objectives = [
     position: "50% 40%",
     theme: "THE PEOPLE",
   },
-  {
-    title: "Expand access",
-    description:
-      "Make Joukh easy to reach through delivery, online ordering and a strong digital presence.",
-    image: "/newsite/images/objectives/delivey.webp",
-    alt: "A person presenting a paper takeaway bag marked for delivery",
-    position: "50% 50%",
-    theme: "THE POSSIBILITIES",
-  },
+  // {
+  //   title: "Expand access",
+  //   description:
+  //     "Make Joukh easy to reach through delivery, online ordering and a strong digital presence.",
+  //   image: "/newsite/images/objectives/delivery.webp",
+  //   alt: "A person presenting a paper takeaway bag marked for delivery",
+  //   position: "50% 50%",
+  //   theme: "THE POSSIBILITIES",
+  // },
 ];
