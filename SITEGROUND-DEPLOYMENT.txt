@@ -1,0 +1,12 @@
+JOUKH preview deployment: https://joukhrestaurant.com/newsite/
+
+Requires Node.js 22+ and internet access to npm and Google Fonts at build time.
+Windows: open PowerShell in this extracted source folder and run:
+  powershell -ExecutionPolicy Bypass -File .\build-siteground.ps1
+Or run npm ci, then npm run build. ZIP the CONTENTS of out, not out itself.
+Upload only joukh-siteground-upload.zip to public_html/newsite/ and extract it.
+Do not upload this source archive or change existing public_html files.
+Check homepage, menu, contact, direct refresh, images and video.
+Preview pages have noindex/nofollow metadata; change at approved final launch.
+Contact submission remains a demo; reservation provider remains unchanged.
+Build not executed successfully in preparation environment because npm DNS failed.

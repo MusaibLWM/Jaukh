@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { ArrowDown, ArrowUp, ChevronRight, Menu, X } from "lucide-react";
+import { ArrowDown, ChevronRight } from "lucide-react";
 import { categories, formatPrice, menuDishes, type MenuCategory, type MenuDish, type MenuPreference } from "../menu-data";
 import { MenuFilters } from "./menu-filters";
 import { MenuJump } from "./menu-jump";
@@ -13,17 +11,10 @@ import { DishDetails } from "./dish-details";
 import { ChilliIcon, SpiceIndicator } from "./spice-indicator";
 import styles from "../menu.module.css";
 
-const navigation = [
-  { href: "/", label: "Our story" },
-  { href: "/menu", label: "The menu" },
-  { href: "/contact", label: "Contact" },
-];
-
 export function MenuExplorer() {
   const [category, setCategory] = useState<MenuCategory>("all");
   const [preference, setPreference] = useState<MenuPreference>("all");
   const [selectedDish, setSelectedDish] = useState<MenuDish | null>(null);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "development") return;
@@ -92,43 +83,7 @@ export function MenuExplorer() {
       id="menu-top"
       data-dev-preview={process.env.NODE_ENV === "development" || undefined}
     >
-      <header className={styles.header}>
-        <div className={`${styles.shell} ${styles.headerInner}`}>
-          <Link className={styles.brand} href="/" aria-label="Joukh home">
-            <Image src="/assests/joukh%20white%20logo.webp" alt="" width={38} height={38} />
-            <span>JOUKH<small>INDIAN RESTAURANT</small></span>
-          </Link>
-          <nav
-            id="menu-navigation"
-            className={mobileNavOpen ? `${styles.navigation} ${styles.navigationOpen}` : styles.navigation}
-            aria-label="Main navigation"
-          >
-            {navigation.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={href === "/menu" ? "page" : undefined}
-                onClick={() => setMobileNavOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mobile-header-actions">
-            <ThemeToggle />
-            <button
-              className={styles.mobileToggle}
-              type="button"
-              aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={mobileNavOpen}
-              aria-controls="menu-navigation"
-              onClick={() => setMobileNavOpen(!mobileNavOpen)}
-            >
-              {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
-            </button>
-          </div>
-        </div>
-      </header>
+
 
       <MenuJump onJump={revealMenuDestination} />
 
@@ -145,7 +100,7 @@ export function MenuExplorer() {
             </div>
             <div className={styles.heroArt}>
               <Image
-                src="/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp"
+                src="/newsite/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp"
                 alt="Glazed shrimp biryani with fragrant rice"
                 fill
                 sizes="(max-width: 600px) 65vw, (max-width: 850px) 36vw, 400px"
@@ -217,15 +172,7 @@ export function MenuExplorer() {
         </div>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={`${styles.shell} ${styles.footerInner}`}>
-          <p>Joukh Indian Restaurant · Riyadh</p>
-          <div>
-            <Link href="/contact">Contact us</Link>
-            <a href="#menu-top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
-          </div>
-        </div>
-      </footer>
+
       <DishDetails dish={selectedDish} onClose={() => setSelectedDish(null)} />
     </div>
   );

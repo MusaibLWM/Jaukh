@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import { restoreThemeScript } from "@/lib/theme";
 import { ReservationProvider } from "@/components/reservations/reservation-provider";
+import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import "./globals.css";
 import "./editorial.css";
 
@@ -33,19 +34,19 @@ export const metadata: Metadata = {
     "grilled food",
   ],
   alternates: {
-    canonical: "/",
+    canonical: siteUrl.href,
   },
   openGraph: {
     title: "JOUKH — A Taste Beyond Ordinary",
     description:
       "Rooted in tradition. Made for today. Discover the warmth of Indian hospitality and the soul of authentic flavour at JOUKH.",
-    url: "/",
+    url: siteUrl.href,
     siteName: "JOUKH",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/hero.webp",
+        url: new URL("images/hero.webp", siteUrl).href,
         alt: "JOUKH Indian Restaurant",
       },
     ],
@@ -55,14 +56,14 @@ export const metadata: Metadata = {
     title: "JOUKH — A Taste Beyond Ordinary",
     description:
       "Rooted in tradition. Made for today. Discover the warmth of Indian hospitality and the soul of authentic flavour at JOUKH.",
-    images: ["/images/hero.webp"],
+    images: [new URL("images/hero.webp", siteUrl).href],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
@@ -70,14 +71,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-16x16.webp", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.webp", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "https://joukhrestaurant.com/newsite/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "https://joukhrestaurant.com/newsite/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "https://joukhrestaurant.com/newsite/favicon.ico", type: "image/x-icon" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-touch-icon.webp", sizes: "180x180" }],
+    shortcut: "https://joukhrestaurant.com/newsite/favicon.ico",
+    apple: [{ url: "https://joukhrestaurant.com/newsite/apple-touch-icon.png", sizes: "180x180" }],
   },
-  manifest: "/site.webmanifest",
+  manifest: "https://joukhrestaurant.com/newsite/site.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -92,7 +93,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: restoreThemeScript }} />
       </head>
       <body>
-        <ReservationProvider>{children}</ReservationProvider>
+        <ReservationProvider>
+          <div className="site-shell" id="site-top">
+            <div className="site-gradient-background" aria-hidden="true" />
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </div>
+        </ReservationProvider>
       </body>
     </html>
   );

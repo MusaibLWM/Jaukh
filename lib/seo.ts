@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 
 export function createPageMetadata(
@@ -11,18 +12,18 @@ export function createPageMetadata(
     title,
     description,
     alternates: {
-      canonical: path,
+      canonical: new URL(path.replace(/^\//, "") + "/", siteUrl).href,
     },
     openGraph: {
       title: pageTitle,
       description,
-      url: path,
+      url: new URL(path.replace(/^\//, "") + "/", siteUrl).href,
       siteName: "JOUKH",
       locale: "en_US",
       type: "website",
       images: [
         {
-          url: "/images/hero.webp",
+          url: new URL("images/hero.webp", siteUrl).href,
           alt: "JOUKH Indian Restaurant",
         },
       ],
@@ -31,7 +32,7 @@ export function createPageMetadata(
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: ["/images/hero.webp"],
+      images: [new URL("images/hero.webp", siteUrl).href],
     },
   };
 }

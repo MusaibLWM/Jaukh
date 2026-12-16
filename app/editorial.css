@@ -117,8 +117,8 @@ body {
   background-position: 150% 0;
   content: "";
   pointer-events: none;
-  -webkit-mask: url("/assests/joukh%20white%20logo.webp") center / contain no-repeat;
-  mask: url("/assests/joukh%20white%20logo.webp") center / contain no-repeat;
+  -webkit-mask: url("../public/assests/joukh white logo.webp") center / contain no-repeat;
+  mask: url("../public/assests/joukh white logo.webp") center / contain no-repeat;
   z-index: 1;
   animation: hero-logo-shimmer 2.8s ease-in-out infinite;
 }
@@ -939,10 +939,6 @@ body {
     visibility 0.2s ease;
 }
 
-.header.header-logo-only .brand-wordmark {
-  opacity: 0;
-  visibility: hidden;
-}
 
 .nav a {
   color: #c3b9ae;
@@ -1642,5 +1638,12 @@ body {
       background: var(--surface);
       border-color: var(--border);
     }
+  }
+}
+
+/* Keep the common footer above the menu page's fixed mobile controls. */
+@media (max-width: 767px) {
+  .site-shell:has(#menu-top) > .footer {
+    padding-bottom: calc(24px + var(--menu-jump-height, 66px));
   }
 }

@@ -16,7 +16,7 @@ export interface MenuDish {
   spiceLevel: SpiceLevel;
 }
 
-const asset = (name: string) => `/assests/${encodeURIComponent(name)}.webp`;
+const asset = (name: string) => `/newsite/assests/${encodeURIComponent(name)}.webp`;
 
 export const categories: { id: MenuCategory; label: string }[] = [
   { id: "all", label: "All dishes" },

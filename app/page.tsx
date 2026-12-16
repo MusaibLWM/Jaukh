@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { FloatingFoodHero } from "@/components/ui/hero-section-7";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { CircularGallery } from "@/components/ui/circular-gallery-2";
 import { ObjectivesSection } from "@/components/sections/objectives/objectives-gallery";
 import {
@@ -15,42 +14,40 @@ import {
   Play,
   Pause,
   X,
-  Menu,
   Leaf,
   Heart,
   Sun,
-  UtensilsCrossed,
 } from "lucide-react";
 
 const storyGalleryItems = [
   {
-    image: "/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
+    image: "/newsite/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
     text: "Glazed crispy chicken bowl",
   },
   {
     image:
-      "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
+      "/newsite/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
     text: "Slow-cooked chicken curry",
   },
   {
-    image: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
+    image: "/newsite/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
     text: "Indo-Chinese stir-fry",
   },
   {
     image:
-      "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
+      "/newsite/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
     text: "Golden cauliflower curry",
   },
   {
-    image: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
+    image: "/newsite/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
     text: "Grilled chicken and fresh cabbage",
   },
   {
-    image: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
+    image: "/newsite/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
     text: "Grilled kebabs with citrus salad",
   },
   {
-    image: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
+    image: "/newsite/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
     text: "Spicy chili stir-fry with peppers and spring onions",
   },
 ];
@@ -84,69 +81,49 @@ const categories = [
 
 const plateImages = [
   // {
-  //   src: "/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
+  //   src: "/newsite/assests/Garnished%20Chicken%20Curry%20in%20Black%20Bowl%281%29.webp",
   //   name: "Garnished Chicken Curry",
   //   alt: "Garnished chicken curry served in a black bowl",
   // },
   {
-    src: "/assests/Garnished Chicken Curry in Black Bowl(1).webp",
+    src: "/newsite/assests/Garnished Chicken Curry in Black Bowl(1).webp",
     name: "Chicken Curry with Ginger",
     alt: "Chicken curry topped with fresh ginger",
   },
   {
-    src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
+    src: "/newsite/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
     name: "Indo-Chinese Stir-Fry",
     alt: "Glossy red Indo-Chinese stir-fry with peppers",
   },
   {
-    src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
+    src: "/newsite/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
     name: "Golden Cauliflower Curry",
     alt: "Golden cauliflower curry in a black bowl",
   },
   {
-    src: "/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
+    src: "/newsite/assests/Grilled%20Chicken%20Cabbage%20Salad%20Bowl.webp",
     name: "Grilled Chicken Salad",
     alt: "Grilled chicken and fresh cabbage salad",
   },
   {
-    src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
+    src: "/newsite/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
     name: "Grilled Kebabs",
     alt: "Grilled kebabs with citrus and cabbage salad",
   },
   {
-    src: "/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
+    src: "/newsite/assests/Glossy%20Spicy%20Chili%20Stir-Fry%20Bowl%281%29.webp",
     name: "Spicy Chili Stir-Fry",
     alt: "Spicy chili stir-fry with peppers and spring onions in a black bowl",
   },
 ];
 
-function Brand() {
-  return (
-    <a href="#home" className="brand" aria-label="Joukh home">
-      <img
-        className="brand-emblem"
-        src="/assests/joukh%20white%20logo.webp"
-        alt=""
-        width={48}
-        height={48}
-      />
-      <span className="brand-wordmark">
-        JOUKH<small>INDIAN RESTAURANT</small>
-      </span>
-    </a>
-  );
-}
-
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [mobile, setMobile] = useState(false);
-  const [headerLogoOnly, setHeaderLogoOnly] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [activeDish, setActiveDish] = useState(0);
-  const logoTransferDistance = () => Math.min(window.innerHeight * 0.3, 240);
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const reduce = window.matchMedia(
@@ -216,70 +193,10 @@ export default function Home() {
         gsap.set(".loader", { display: "none" });
         return;
       }
-      const heroLogo =
-        root.current?.querySelector<HTMLElement>(".hero-logo-slot");
-      const header = root.current?.querySelector<HTMLElement>(".header");
-      const headerLogo = root.current?.querySelector<HTMLElement>(
-        ".header .brand-emblem",
-      );
+      const header = document.querySelector<HTMLElement>(".site-shell > .header");
       const heroSection = root.current?.querySelector<HTMLElement>("#home");
-      const travellingLogo =
-        root.current?.querySelector<HTMLElement>(".travelling-logo");
-      const heroEmblem = root.current?.querySelector<HTMLElement>(
-        ".hero-center-emblem",
-      );
-      if (
-        heroLogo &&
-        header &&
-        headerLogo &&
-        heroSection &&
-        travellingLogo &&
-        heroEmblem
-      ) {
-        gsap.set(headerLogo, { autoAlpha: 0 });
-        gsap.set(travellingLogo, { visibility: "visible" });
-        const logoTransfer = gsap.timeline({
-          scrollTrigger: {
-            trigger: heroSection,
-            start: "top top",
-            end: () => `+=${logoTransferDistance()}`,
-            scrub: 0.7,
-            invalidateOnRefresh: true,
-          },
-        });
-        const headerLogoPosition = () => {
-          const logoBounds = headerLogo.getBoundingClientRect();
-          const headerBounds = header.getBoundingClientRect();
-          return {
-            left: logoBounds.left,
-            top: logoBounds.top - headerBounds.top,
-          };
-        };
-        logoTransfer
-          .fromTo(
-            travellingLogo,
-            {
-              left: () => heroEmblem.getBoundingClientRect().left,
-              top: () =>
-                heroEmblem.getBoundingClientRect().top -
-                heroSection.getBoundingClientRect().top,
-              width: () => heroEmblem.getBoundingClientRect().width,
-              height: () => heroEmblem.getBoundingClientRect().height,
-              autoAlpha: 0,
-            },
-            {
-              left: () => headerLogoPosition().left,
-              top: () => headerLogoPosition().top,
-              width: () => headerLogo.offsetWidth,
-              height: () => headerLogo.offsetHeight,
-              duration: 0.92,
-              ease: "none",
-            },
-          )
-          .to(heroEmblem, { autoAlpha: 0, duration: 0.08 }, 0.04)
-          .to(travellingLogo, { autoAlpha: 1, duration: 0.08 }, 0.04)
-          .set(headerLogo, { autoAlpha: 0 }, 0.92);
-
+      // Keep the shared header logo visible instead of transferring the hero emblem.
+      if (heroSection) {
         gsap.to(".floating-image-position", {
           xPercent: (_index: number, element: HTMLElement) =>
             element.dataset.entrance === "left"
@@ -603,52 +520,17 @@ export default function Home() {
     if (selected !== null) dialog.current?.showModal();
     else dialog.current?.close();
   }, [selected]);
-  useEffect(() => {
-    let previousY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const direction = currentY - previousY;
-      previousY = currentY;
-
-      const logoTransferEnd = logoTransferDistance();
-      if (currentY <= logoTransferEnd + 12) {
-        setHeaderLogoOnly(false);
-        return;
-      }
-
-      if (direction > 2) {
-        setHeaderLogoOnly(true);
-      } else if (direction < -2) {
-        setHeaderLogoOnly(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
   const close = () => {
     setSelected(null);
   };
 
   return (
-    <div ref={root} className="site-shell">
-      <div className="site-gradient-background" aria-hidden="true" />
-      <img
-        className="travelling-logo"
-        src="/assests/joukh%20white%20logo.webp"
-        alt=""
-        aria-hidden="true"
-        width={176}
-        height={176}
-      />
+    <div ref={root} className="home-content">
       <div className="loader" aria-hidden="true">
         <div className="loader-brand">
           <div className="loader-emblem">
             <img
-              src="/assests/joukh%20white%20logo.webp"
+              src="/newsite/assests/joukh%20white%20logo.webp"
               alt=""
               width={84}
               height={84}
@@ -664,50 +546,6 @@ export default function Home() {
       {/* <a className="skip-link" href="#main">
         Skip to content
       </a> */}
-      <header className={`header${headerLogoOnly ? " header-logo-only" : ""}`}>
-        <Brand />
-        <nav
-          aria-label="Main navigation"
-          className={mobile ? "nav nav-open" : "nav"}
-        >
-          {[
-            // ["Home", "home"],
-            ["Our story", "story"],
-            ["The menu", "menu"],
-            // ["The experience", "experience"],
-            ["Contact", "contact"],
-          ].map(([label, id]) => (
-            <a
-              key={id}
-              href={
-                id === "menu"
-                  ? "/menu"
-                  : id === "contact"
-                    ? "/contact"
-                    : `#${id}`
-              }
-              onClick={() => setMobile(false)}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-        {/* <button className="button button-small" onClick={reserve}>
-          RESERVE A TABLE <ArrowUpRight size={15} />
-        </button> */}
-        <div className="mobile-header-actions">
-          <ThemeToggle />
-          <button
-            className="mobile-toggle"
-            type="button"
-            aria-label={mobile ? "Close navigation" : "Open navigation"}
-            aria-expanded={mobile}
-            onClick={() => setMobile(!mobile)}
-          >
-            {mobile ? <X /> : <Menu />}
-          </button>
-        </div>
-      </header>
       <main id="main">
         <FloatingFoodHero
           id="home"
@@ -718,67 +556,67 @@ export default function Home() {
               <span className="hero-restaurant">INDIAN RESTAURANT</span>
             </>
           }
-          logoSrc="/assests/joukh%20white%20logo.webp"
+          logoSrc="/newsite/assests/joukh%20white%20logo.webp"
           description={
             "Good food, warm hospitality, and a place worth coming back to.\nServing our guests since November 2023."
           }
           images={[
             {
-              src: "/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
+              src: "/newsite/assests/Glazed%20Crispy%20Chicken%20Bowl.webp",
               alt: "Glazed crispy chicken with peppers and vegetables",
               className: "hero-dish hero-dish-curry",
               entrance: "left",
             },
             {
-              src: "/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
+              src: "/newsite/assests/Grilled%20Kebabs%20with%20Citrus%20Cabbage%20Salad.webp",
               alt: "Grilled kebabs with citrus and cabbage salad",
               className: "hero-dish hero-dish-tandoor",
               entrance: "right",
             },
             {
-              src: "/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp",
+              src: "/newsite/assests/Glazed%20Shrimp%20Biryani%20Bowl.webp",
               alt: "Glazed shrimp biryani in a black bowl",
               className: "hero-dish hero-dish-biryani",
               entrance: "bottom",
             },
             {
-              src: "/images/hero-spices.svg",
+              src: "/newsite/images/hero-spices.svg",
               alt: "Aromatic whole spices",
               className: "hero-garnish hero-leaf",
               entrance: "top",
             },
             {
-              src: "/images/hero-red-chilies.svg",
+              src: "/newsite/images/hero-red-chilies.svg",
               alt: "Dried red chili peppers",
               className: "hero-garnish hero-spice-accent-one",
               entrance: "left",
             },
             {
-              src: "/images/hero-red-chilies.svg",
+              src: "/newsite/images/hero-red-chilies.svg",
               alt: "Dried red chili peppers",
               className: "hero-garnish hero-spice-accent-two",
               entrance: "right",
             },
             {
-              src: "/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
+              src: "/newsite/assests/Glossy%20Red%20Indo-Chinese%20Stir-Fry%20Bowl.webp",
               alt: "Red Indo-Chinese stir-fry with peppers and spring onions",
               className: "hero-dish hero-dish-stir-fry",
               entrance: "left",
             },
             {
-              src: "/images/hero-leaf.webp",
+              src: "/newsite/images/hero-leaf.webp",
               alt: "Fresh basil",
               className: "hero-garnish hero-leaf-small",
               entrance: "bottom",
             },
             {
-              src: "/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
+              src: "/newsite/assests/Golden%20Cauliflower%20Curry%20in%20Black%20Bowl%281%29.webp",
               alt: "Golden cauliflower curry in a black bowl",
               className: "hero-dish hero-dish-extra-left",
               entrance: "left",
             },
             {
-              src: "/assests/Vibrant%20Red%20Shrimp%20Citrus%20Salad%20Bowl.webp",
+              src: "/newsite/assests/Vibrant%20Red%20Shrimp%20Citrus%20Salad%20Bowl.webp",
               alt: "Red shrimp with citrus and fresh salad vegetables",
               className: "hero-dish hero-dish-extra-right",
               entrance: "right",
@@ -786,7 +624,7 @@ export default function Home() {
           ]}
         >
           {/* <div className="hero-actions hero-reveal">
-            <a className="button" href="/menu">
+            <a className="button" href="/newsite/menu/">
               Explore our menu <ArrowUpRight size={16} />
             </a>
             <button className="text-link" onClick={reserve}>
@@ -808,7 +646,7 @@ export default function Home() {
               preload="metadata"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
-              poster="/images/hero.webp"
+              poster="/newsite/images/hero.webp"
               onLoadedData={() => {
                 if (
                   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -819,7 +657,7 @@ export default function Home() {
               }}
               onError={() => setPlaying(false)}
             >
-              <source src="/images/kitchen.mp4" type="video/mp4" />
+              <source src="/newsite/images/kitchen.mp4" type="video/mp4" />
             </video>
             <div className="film-shade" />
             <div className="film-top">
@@ -880,6 +718,7 @@ export default function Home() {
         </section>
         <section
           className="dining-showcase section-wrap"
+          id="experience"
           aria-label="Our menu and dining space"
         >
           <article className="showcase-row reveal">
@@ -895,14 +734,14 @@ export default function Home() {
                 outstanding food, genuine hospitality and an experience guests
                 want to share with others.
               </p>
-              <a href="/menu" className="showcase-link">
+              <a href="/newsite/menu/" className="showcase-link">
                 BROWSE MENU <ArrowRight size={19} />
               </a>
             </div>
             <div className="showcase-photo">
               <img
-                src="/assests/indian_flavours.webp"
-                alt="Creamy Indian curry finished with herbs and a swirl of cream"
+                src="/newsite/images/objectives/team.webp"
+                alt="JOUKH restaurant team"
                 loading="lazy"
               />
             </div>
@@ -910,7 +749,7 @@ export default function Home() {
           <article className="showcase-row showcase-row-reverse reveal">
             <div className="showcase-photo">
               <img
-                src="/images/objectives/community.webp"
+                src="/newsite/images/objectives/community.webp"
                 alt="An inviting restaurant dining room for shared meals and celebrations"
                 loading="lazy"
               />
@@ -1027,7 +866,7 @@ export default function Home() {
             className="highlight-actions reveal"
             aria-label="Highlights actions"
           >
-            <a className="button" href="/menu">
+            <a className="button" href="/newsite/menu/">
               View Our Menu <ArrowUpRight size={16} />
             </a>
             <button className="button button-outline" onClick={reserve}>
@@ -1073,7 +912,7 @@ export default function Home() {
               <br />
               Always unmistakably JOUKH.
             </p>
-            <a href="/menu" className="text-link">
+            <a href="/newsite/menu/" className="text-link">
               Find your favourite <ArrowRight size={18} />
             </a>
           </div>
@@ -1081,7 +920,7 @@ export default function Home() {
         {/* <section className="vision section-wrap" id="vision">
           <div className="vision-image reveal">
             <img
-              src="/images/interior.webp"
+              src="/newsite/images/interior.webp"
               alt="Warm restaurant dining space with inviting tables and soft lighting"
               loading="lazy"
             />
@@ -1135,7 +974,7 @@ export default function Home() {
               >
                 <div className="menu-image">
                   <img
-                    src={`/images/${item.image}.webp`}
+                    src={`/newsite/images/${item.image}.webp`}
                     alt={item.name}
                     loading="lazy"
                   />
@@ -1174,42 +1013,6 @@ export default function Home() {
           </span>
         </section> */}
       </main>
-      <footer className="footer section-wrap">
-        <div className="footer-top">
-          <div>
-            <Brand />
-            <p>Indian roots. Open hearts.</p>
-          </div>
-          <div className="footer-links">
-            <span>COME ON IN</span>
-            {/* <a href="#home">Home</a> */}
-            <a href="/">Our story</a>
-            <a href="/menu">Our menu</a>
-            <a href="/contact">Contact</a>
-          </div>
-          <div className="footer-links">
-            <span>STAY A LITTLE</span>
-            <a href="#experience">The experience</a>
-            <a href="#objectives">Our objectives</a>
-            {/* <button onClick={reserve}>
-              Reservations
-            </button> */}
-          </div>
-          <div className="footer-note">
-            <UtensilsCrossed size={25} />
-            <p>
-              A taste beyond
-              <br />
-              the ordinary.
-            </p>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 JOUKH. ALL RIGHTS RESERVED.</span>
-          <span>MADE WITH WARMTH & A LITTLE SPICE.</span>
-          <a href="#home">BACK TO TOP ↗</a>
-        </div>
-      </footer>
       <dialog
         data-lenis-prevent
         ref={dialog}
@@ -1233,7 +1036,7 @@ export default function Home() {
             <h2>{categories[selected].name}</h2>
             <img
               className="dialog-image"
-              src={`/images/${categories[selected].image}.webp`}
+              src={`/newsite/images/${categories[selected].image}.webp`}
               alt={categories[selected].name}
             />
             <p className="dialog-intro">{categories[selected].note}</p>
